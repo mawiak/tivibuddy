@@ -11,6 +11,16 @@ example `docker/tivibuddy/data`; its full path is then `/volume1/docker/tivibudd
 Use a full host path: a relative path such as `./data` in a stack from the web editor ends up
 inside the Portainer container, not on your disk.
 
+The containers are named `tivibuddy-server` and `tivibuddy-db`, so they are easy to tell
+apart from other PostgreSQL containers. Inside the stack the database is reached as `db`; that
+name is private to the stack and does not clash with services of other stacks.
+
+To use a PostgreSQL you already run instead, remove the `db` service and `depends_on`, create
+a user and database `tivibuddy` there, and set
+`DATABASE_URL=postgres://tivibuddy:<password>@<host>:5432/tivibuddy?sslmode=disable` in the
+server's environment instead of the `POSTGRES_*` variables. The server must reach that host:
+put both on a shared Docker network or use the host address.
+
 ## 2. Add the stack
 
 Portainer, your environment, **Stacks**, **Add stack**, name `tivibuddy`, **Web editor**, and
@@ -19,6 +29,7 @@ paste:
 ```yaml
 services:
   server:
+    container_name: tivibuddy-server
     image: ghcr.io/mawiak/tivibuddy-server:${TIVIBUDDY_VERSION:-latest}
     restart: unless-stopped
     depends_on:
@@ -35,6 +46,8 @@ services:
       - "${PORT:-8080}:8080"
 
   db:
+    # A fixed name tells it apart from other PostgreSQL containers.
+    container_name: tivibuddy-db
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
@@ -69,7 +82,7 @@ explained on [Configuration](Sync-Server-Configuration).
 
 ## 4. The first invite code
 
-Open **Containers**, `tivibuddy-server-1` (or `tivibuddy_server_1`), **Logs**. A new server
+Open **Containers**, `tivibuddy-server`, **Logs**. A new server
 without households prints a code for the first one:
 
 ```
@@ -79,7 +92,7 @@ No household yet. Invite code for the first one (valid 7 days): K7QD-M2XP-9HRA
 
 Every start without a household prints a new code. Further codes: see
 [Operation](Sync-Server-Operation#operator-commands); the image has no shell, so the Portainer
-console cannot run them, use `docker exec tivibuddy-server-1 /app/tivibuddy-server invite`
+console cannot run them, use `docker exec tivibuddy-server /app/tivibuddy-server invite`
 over SSH instead. For a home server it is also fine to set `REGISTRATION=open`, create the
 household in the app and then set `REGISTRATION=closed` (stack, **Update the stack**).
 

@@ -27,7 +27,7 @@ Package Center, search for **Container Manager**, install.
 4. Skip the web portal settings and finish. Container Manager downloads the images and starts
    the project.
 
-Under **Container** you should see `tivibuddy-server-1` and `tivibuddy-db-1` running. The
+Under **Container** you should see `tivibuddy-server` and `tivibuddy-db` running. The
 database files are in `docker/tivibuddy/data`.
 
 ## 4. Check it
@@ -41,15 +41,15 @@ the project (Project, `tivibuddy`, Action, Build).
 ## 5. Create an invite code
 
 A new server without households prints a code for the first one in its log: Container,
-`tivibuddy-server-1`, Details, **Log**. For more codes:
+`tivibuddy-server`, Details, **Log**. For more codes:
 
-1. Container Manager, **Container**, select `tivibuddy-server-1`, **Action**, **Open terminal**
+1. Container Manager, **Container**, select `tivibuddy-server`, **Action**, **Open terminal**
    (or Details, Terminal).
 2. **Create**, choose **Launch with command**, enter `/app/tivibuddy-server invite`.
 3. The terminal shows the code, for example `K7QD-M2XP-9HRA`.
 
 With SSH enabled you can also run
-`sudo docker exec tivibuddy-server-1 /app/tivibuddy-server invite`.
+`sudo docker exec tivibuddy-server /app/tivibuddy-server invite`.
 
 ## 6. Connect the app
 

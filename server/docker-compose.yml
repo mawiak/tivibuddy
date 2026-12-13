@@ -5,6 +5,7 @@
 
 services:
   server:
+    container_name: tivibuddy-server
     image: ghcr.io/mawiak/tivibuddy-server:${TIVIBUDDY_VERSION:-latest}
     restart: unless-stopped
     depends_on:
@@ -21,6 +22,8 @@ services:
       - "${PORT:-8080}:8080"
 
   db:
+    # A fixed name tells it apart from other PostgreSQL containers.
+    container_name: tivibuddy-db
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
