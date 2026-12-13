@@ -16,7 +16,7 @@ Implementation order agreed with the project owner. Status values: `planned`, `i
 | 8  | VOD series: seasons, episodes, progress, watched state                 | done        |
 | 8a | Player engines: better_player (Media3) on Android with media_kit fallback | in progress |
 | 9  | Metadata enrichment from key-less sources                              | planned     |
-| 10 | Sync server (Dart, PostgreSQL, Docker) and client sync                 | planned     |
+| 10 | Sync server (Dart, PostgreSQL, Docker) and client sync                 | in progress |
 | 11 | CI and release builds for all platforms (Android done, others later)   | in progress |
 | 12 | M3U playlists, external XMLTV, catch-up, keyed metadata sources        | planned     |
 
@@ -28,6 +28,8 @@ Notes:
 - Each milestone is tested on a Fire TV before it is marked `done`.
 - Milestone 11 publishes a universal Android APK (all ABIs, agreed 2026-11-14) next to the
   per-ABI APKs, plus a proper release signing key instead of the debug key.
+- Milestone 10 follows `docs/sync.md` in four steps: shared package (clock, merge, crypto),
+  server with Docker image, app sync engine and account screen, end-to-end tests and NAS guide.
 - Open item for web support: add `sqlite3.wasm` and `drift_worker.js` to `app/web/`.
 
 ## Backlog of detail features

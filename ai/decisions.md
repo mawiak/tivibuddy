@@ -41,3 +41,7 @@ Decisions agreed with the project owner. Do not reopen them without the owner as
 | 2026-11-21 | Version display     | About screen, settings and diagnostic reports show version and short commit id (`-dirty` for local changes) |
 | 2026-11-22 | Guide selection     | Select plays a channel in the preview; select on the channel in the preview opens full screen |
 | 2026-11-22 | In-app updates      | Android first: check GitHub releases, download the APK for the device ABI, open the system installer; other platforms later (see roadmap) |
+| 2026-12-13 | Sync conflicts      | Last write wins per field by hybrid logical clock stamped on the device (replaces server timestamps in SYNC-7) |
+| 2026-12-13 | Sync first sign-in  | Merge local and server data: same profile name and same playlist server/user become one |
+| 2026-12-13 | Sync passwords      | Playlist passwords end-to-end encrypted with a key derived from the account password; a forgotten password loses only them |
+| 2026-12-13 | Sync accounts       | Registration mode per server: open, invite codes, closed                   |

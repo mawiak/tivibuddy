@@ -84,10 +84,19 @@ All requirements must be re-checked at the end of every unit of work (see `workf
   shipped as a Docker image. Clients never connect to the database directly.
 - SYNC-5: Authentication with a household account (server URL, username, password). All
   profiles of the household belong to that account.
-- SYNC-6: Playlist passwords are synchronized encrypted and stored encrypted on the server.
+- SYNC-6: Playlist passwords are synchronized end-to-end encrypted. The key is derived from the
+  account password on the devices; the server can never read the passwords.
 - SYNC-7: Offline first: changes are queued locally and synced when the server is reachable.
-  Conflicts are resolved deterministically (last write wins per field with server timestamps,
-  unless a requirement says otherwise).
+  Conflicts are resolved deterministically: last write wins per field, ordered by a hybrid
+  logical clock stamped on the device when the change is made (corrected by the offset to
+  the server clock, future stamps capped by the server).
+- SYNC-8: Account registration is a server setting: open, invite codes, or closed.
+- SYNC-9: The server is small and fast (native binary, low memory), stateless so that it
+  scales out behind a load balancer for providers with many households, and its Docker image
+  runs on amd64 and arm64 (for example a Synology NAS).
+- SYNC-10: When a device with local data signs in, local and server data are merged: profiles
+  with the same name and, below them, playlists with the same server and user name become
+  one; viewing state of both sides is merged per field.
 
 ## PLAY - Playback
 

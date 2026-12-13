@@ -1,6 +1,7 @@
 # TiviBuddy documentation
 
 - [Architecture](architecture.md)
+- [Sync design](sync.md)
 - Development
   - [Environment setup](development/setup.md)
   - [Testing on Fire TV](development/firetv.md)

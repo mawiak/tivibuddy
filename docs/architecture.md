@@ -80,5 +80,4 @@ with FFmpeg) and hardware decoding where available. Other backends can be added 
 
 The local database is always the source of truth for the UI. Syncable entities carry a UUID,
 an updated-at timestamp and a soft-delete flag. When sync is enabled, a sync engine pushes
-local changes and pulls remote changes from the self-hosted server. Details follow in the sync
-milestone.
+local changes and pulls remote changes from the self-hosted server. See [sync design](sync.md).
