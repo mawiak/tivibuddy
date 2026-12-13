@@ -241,6 +241,14 @@ class LocalSyncStore {
         }
       }
     });
+    // The rows were written with plain SQL; tell drift so the UI's queries
+    // (profiles, playlists, progress) show them right away.
+    if (applied > 0) {
+      _markUpdated({
+        'sync_fields',
+        for (final record in sorted) syncTableFor(record.entity)!.table,
+      });
+    }
     return AppliedChanges(
       deletedPlaylists: deletedPlaylists,
       passwords: passwords,
@@ -291,7 +299,13 @@ class LocalSyncStore {
       }
       await _deriveContentIds();
     });
+    // Every table may refer to a renamed id.
+    _db.markTablesUpdated(_db.allTables);
   }
+
+  void _markUpdated(Set<String> tables) => _db.markTablesUpdated(
+    _db.allTables.where((table) => tables.contains(table.actualTableName)),
+  );
 
   Future<void> _deriveContentIds() async {
     Future<void> derive(

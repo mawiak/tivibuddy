@@ -1,12 +1,14 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import '../../../core/data/secure_storage.dart';
+
 import '../domain/credential_store.dart';
 
 /// Keystore (Android), Keychain (iOS, macOS), libsecret (Linux), DPAPI
 /// (Windows) and WebCrypto (web) through flutter_secure_storage.
 class SecureCredentialStore implements CredentialStore {
   SecureCredentialStore([FlutterSecureStorage? storage])
-    : _storage = storage ?? const FlutterSecureStorage();
+    : _storage = storage ?? appSecureStorage();
 
   final FlutterSecureStorage _storage;
 

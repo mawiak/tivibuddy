@@ -77,6 +77,26 @@ void main() {
     },
   );
 
+  test('pulled records reach the queries the UI watches', () async {
+    final ids = await setUpHousehold(tvA);
+    await tvA.register();
+    await tvA.sync.sync();
+
+    final shown = <List<String>>[];
+    final subscription = tvB.profiles.watchAll().listen(
+      (profiles) => shown.add([for (final p in profiles) p.name]),
+    );
+    addTearDown(subscription.cancel);
+    await pumpEventQueue();
+    expect(shown.last, isEmpty);
+
+    await tvB.signIn();
+    await tvB.sync.sync();
+    await pumpEventQueue();
+    expect(shown.last, ['Anna'], reason: 'the welcome screen must move on');
+    expect(ids.profile, isNotEmpty);
+  });
+
   test('the server never sees a playlist password', () async {
     final ids = await setUpHousehold(tvA);
     await tvA.register();

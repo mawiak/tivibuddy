@@ -624,5 +624,13 @@
   "welcomeNewProfileHint": "Start fresh on this device. You add your IPTV playlist in the settings afterwards.",
   "welcomeSync": "Connect to a sync server",
   "welcomeSyncHint": "You already use TiviBuddy on another device and run your own TiviBuddy sync server, for example on your NAS? Then your profiles, playlists and progress come from there.",
-  "welcomeSyncNote": "This is not your IPTV provider: its address belongs in a playlist."
+  "welcomeSyncNote": "This is not your IPTV provider: its address belongs in a playlist.",
+  "syncErrorDevice": "Saving on this device failed ({error}).",
+  "@syncErrorDevice": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
 }

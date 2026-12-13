@@ -1,10 +1,12 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import '../../../core/data/secure_storage.dart';
+
 import '../domain/sync_secrets.dart';
 
 class SecureSyncSecrets implements SyncSecrets {
   SecureSyncSecrets([FlutterSecureStorage? storage])
-    : _storage = storage ?? const FlutterSecureStorage();
+    : _storage = storage ?? appSecureStorage();
 
   final FlutterSecureStorage _storage;
 

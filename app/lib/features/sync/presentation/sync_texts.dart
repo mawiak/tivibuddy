@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 
@@ -54,5 +55,9 @@ String describeSyncError(
   SyncRemoteException(:final code) => l10n.syncErrorOther(code),
   // A response that is not JSON of our API.
   FormatException() => l10n.syncErrorNotServer,
+  // Secure storage or another platform service of this device.
+  PlatformException(:final message, :final code) => l10n.syncErrorDevice(
+    message ?? code,
+  ),
   _ => l10n.syncErrorOther('$error'),
 };

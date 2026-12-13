@@ -302,5 +302,6 @@
   "welcomeNewProfileHint": "Starte neu auf diesem Gerät. Deine IPTV-Playlist trägst du danach in den Einstellungen ein.",
   "welcomeSync": "Mit Sync-Server verbinden",
   "welcomeSyncHint": "Du nutzt TiviBuddy schon auf einem anderen Gerät und hast einen eigenen TiviBuddy-Sync-Server, zum Beispiel auf deiner NAS? Dann kommen Profile, Playlists und Fortschritt von dort.",
-  "welcomeSyncNote": "Das ist nicht dein IPTV-Anbieter: dessen Adresse gehört in eine Playlist."
+  "welcomeSyncNote": "Das ist nicht dein IPTV-Anbieter: dessen Adresse gehört in eine Playlist.",
+  "syncErrorDevice": "Speichern auf diesem Gerät ist fehlgeschlagen ({error})."
 }
