@@ -79,7 +79,8 @@ they happened.
 | A deletes a profile, B renames it                              | What happened last wins; a deletion stays as a tombstone |
 
 Deletions are soft (`deleted` field) and synchronized like any other field. Records below a
-deleted profile or playlist are hidden by the app and cleaned up after 90 days.
+deleted profile or playlist are hidden by the app. Deleted records stay as tombstones on the
+devices and the server; they are small, and removing them is a later step (see the roadmap).
 
 ## Protocol
 

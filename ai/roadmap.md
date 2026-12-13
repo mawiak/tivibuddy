@@ -16,7 +16,7 @@ Implementation order agreed with the project owner. Status values: `planned`, `i
 | 8  | VOD series: seasons, episodes, progress, watched state                 | done        |
 | 8a | Player engines: better_player (Media3) on Android with media_kit fallback | in progress |
 | 9  | Metadata enrichment from key-less sources                              | planned     |
-| 10 | Sync server (Dart, PostgreSQL, Docker) and client sync                 | in progress |
+| 10 | Sync server (Dart, PostgreSQL, Docker) and client sync                 | done        |
 | 11 | CI and release builds for all platforms (Android done, others later)   | in progress |
 | 12 | M3U playlists, external XMLTV, catch-up, keyed metadata sources        | planned     |
 
@@ -82,3 +82,14 @@ VOD and general:
 - Series: automatic next episode at the end, mark episodes or seasons watched by hand,
   context menu on posters (favorite, watched) in the grids.
 - Metadata enrichment and caching (milestone 9).
+
+Sync (after milestone 10, tested on Fire TV, macOS and a Synology NAS on 2026-12-13):
+
+- Device list in the app (show and sign out devices) and changing the account password; the
+  server API exists (`/api/v1/devices`, `/api/v1/auth/password`).
+- Clean up tombstones of deleted records on devices and server.
+- Instant updates between devices that are open at the same time (push channel), only if the
+  five-minute interval turns out to be too slow.
+- Run the app-to-server end-to-end test (`server_e2e_test.dart`) in CI.
+- Signed macOS builds: check the keychain choice (login keychain, see `secure_storage.dart`).
+- Synchronize channel favorites and recently watched channels once they exist.
