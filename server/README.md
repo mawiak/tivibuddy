@@ -1,5 +1,9 @@
 # TiviBuddy sync server
 
+Installation guides for users (Docker, Synology, without Docker, HTTPS, operation) are in the
+[wiki](https://github.com/mawiak/tivibuddy/wiki/Sync-Server). This file is the short version
+for developers.
+
 Keeps profiles, playlists, profile settings and viewing progress equal on all devices of a
 household. The app works without it; sync is optional. Design: [`docs/sync.md`](../docs/sync.md).
 
@@ -7,8 +11,8 @@ household. The app works without it; sync is optional. Design: [`docs/sync.md`](
 - PostgreSQL as the only dependency. Stateless, so several instances can run behind a load
   balancer on one database.
 - Images for `linux/amd64` and `linux/arm64` on `ghcr.io/mawiak/tivibuddy-server`: `latest`
-  and `X.Y.Z` for releases, `edge` for the newest development state. Changes:
-  [`CHANGELOG.md`](CHANGELOG.md).
+  and `X.Y.Z`, released automatically when the server changes; Linux binaries on the GitHub
+  releases `server-vX.Y.Z`. Changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Quick start with Docker Compose
 

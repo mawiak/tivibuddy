@@ -17,5 +17,6 @@
   - [Search](features/search.md)
   - [Sync](features/sync.md)
 - [Release process](release-process.md)
+- [Wiki pages](wiki/Home.md) (source of the GitHub wiki, published with `tool/publish_wiki.sh`)
 
 AI agent guidelines and the full requirement list are in [`../ai/`](../ai/README.md).
