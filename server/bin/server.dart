@@ -92,6 +92,13 @@ Future<void> _serve(ServerApp app) async {
     'TiviBuddy sync server $serverVersion on port ${server.port}, '
     'registration ${app.config.registration.name}',
   );
+  final invite = await app.admin.firstInvite(app.config.registration);
+  if (invite != null) {
+    stdout.writeln(
+      'No household yet. Invite code for the first one (valid 7 days): '
+      '$invite',
+    );
+  }
   final done = Completer<void>();
   Future<void> stop(ProcessSignal signal) async {
     if (done.isCompleted) return;

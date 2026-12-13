@@ -22,6 +22,16 @@ final class AdminService {
   final DeviceRepository _devices;
   final InviteRepository _invites;
 
+  /// An invite code for the first household, when the server asks for
+  /// codes and has no household yet; null otherwise. Lets the operator
+  /// start from the log alone (Portainer, Container Manager), since the
+  /// image has no shell to run commands in.
+  Future<String?> firstInvite(RegistrationMode registration) async {
+    if (registration != RegistrationMode.invite) return null;
+    if ((await _households.list()).isNotEmpty) return null;
+    return createInvite(const Duration(days: 7));
+  }
+
   /// Creates a one-time invite code valid for [validFor].
   Future<String> createInvite(Duration validFor) async {
     final code = randomInviteCode();

@@ -193,6 +193,21 @@ void main() {
       expect(await register('other', code), 'invalid_invite');
     });
 
+    test('a server without households hands out a first invite', () async {
+      await server.stop();
+      server = await TestServer.start(registration: RegistrationMode.invite);
+      final admin = server.app.admin;
+      final code = await admin.firstInvite(RegistrationMode.invite);
+      expect(code, isNotNull);
+      expect(await admin.firstInvite(RegistrationMode.open), isNull);
+      final response = await TestDevice(
+        server,
+        'tv',
+      ).register('home', 'password-1', invite: code);
+      expect(response.statusCode, 201);
+      expect(await admin.firstInvite(RegistrationMode.invite), isNull);
+    });
+
     test('closed mode refuses registration', () async {
       await server.stop();
       server = await TestServer.start(registration: RegistrationMode.closed);
