@@ -100,8 +100,13 @@ final class HlcClock {
 
   /// Stamp for a change made now. Always later than every stamp this clock
   /// has made or received.
-  Hlc now() {
-    final wall = wallMillis;
+  Hlc now() => stampAt(_wallClock());
+
+  /// Stamp for a change made at [deviceMillis] on the device clock (the
+  /// offset is added). Still later than every earlier stamp, so changes
+  /// stamped in the order they happened keep that order.
+  Hlc stampAt(int deviceMillis) {
+    final wall = deviceMillis + offsetMillis;
     if (wall > _last.millis) {
       _last = Hlc(wall, 0, node);
     } else {

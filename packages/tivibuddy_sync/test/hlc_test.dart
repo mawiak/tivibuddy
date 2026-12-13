@@ -65,6 +65,13 @@ void main() {
       expect(clock.now(), const Hlc(1000, 1, 'a'));
     });
 
+    test('stamps a change at the time it happened', () {
+      final clock = HlcClock(node: 'a', wallClock: () => 9000, offsetMillis: 5);
+      expect(clock.stampAt(1000), const Hlc(1005, 0, 'a'));
+      expect(clock.stampAt(900), const Hlc(1005, 1, 'a'));
+      expect(clock.now(), const Hlc(9005, 0, 'a'));
+    });
+
     test('applies the server offset', () {
       final clock = HlcClock(
         node: 'a',
