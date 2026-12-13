@@ -268,7 +268,8 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
                 autofocus: !_isNew,
                 onPressed: _saving ? null : _save,
               ),
-              if (!_isFirstProfile)
+              // The first profile can go back to the welcome choice.
+              if (!_isFirstProfile || context.canPop())
                 TvButton(
                   label: l10n.commonCancel,
                   onPressed: _saving ? null : () => context.pop(),

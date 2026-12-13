@@ -9,6 +9,8 @@ import 'package:tivibuddy/features/profiles/presentation/profile_avatar_view.dar
 import 'package:tivibuddy/features/profiles/presentation/profile_edit_screen.dart';
 import 'package:tivibuddy/features/profiles/presentation/profile_picker_screen.dart';
 import 'package:tivibuddy/features/settings/data/drift_device_settings_repository.dart';
+import 'package:tivibuddy/features/startup/presentation/welcome_screen.dart';
+import 'package:tivibuddy/features/sync/presentation/sync_screen.dart';
 import 'package:tivibuddy/shared/widgets/tv_text_field.dart';
 
 import '../../helpers/test_app.dart';
@@ -22,12 +24,36 @@ Future<void> enterPin(WidgetTester tester, String pin) async {
 }
 
 void main() {
+  testWidgets('first start offers a new profile or a sync server', (
+    tester,
+  ) async {
+    await pumpFullApp(tester);
+
+    expect(find.byType(WelcomeScreen), findsOneWidget);
+    expect(
+      find.text(
+        'This is not your IPTV provider: its address belongs in a '
+        'playlist.',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Connect to a sync server'));
+    await settle(tester);
+    expect(find.byType(SyncScreen), findsOneWidget);
+
+    // The back key of the remote returns to the choice.
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    expect(find.byType(WelcomeScreen), findsOneWidget);
+  });
+
   testWidgets('first start creates a profile and opens home', (tester) async {
     await pumpFullApp(tester);
+    await tester.tap(find.text('Create a new profile'));
+    await settle(tester);
 
     expect(find.byType(ProfileEditScreen), findsOneWidget);
     expect(find.text('Welcome to TiviBuddy'), findsOneWidget);
-    expect(find.text('Cancel'), findsNothing);
 
     await tester.tap(find.byType(TvTextField));
     await tester.pump();
@@ -41,6 +67,8 @@ void main() {
 
   testWidgets('saving without a name shows an error', (tester) async {
     await pumpFullApp(tester);
+    await tester.tap(find.text('Create a new profile'));
+    await settle(tester);
 
     await tester.tap(find.text('Save'));
     await tester.pump();

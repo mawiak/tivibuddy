@@ -19,10 +19,18 @@ void main() {
     expect(redirect(AppRoutes.startup, startupDone: false), isNull);
   });
 
-  test('forces creating a profile when none exists', () {
-    expect(redirect(AppRoutes.startup, profiles: 0), AppRoutes.newProfile);
-    expect(redirect(AppRoutes.home, profiles: 0), AppRoutes.newProfile);
+  test('without profiles: welcome, then a new profile or the sync server', () {
+    expect(redirect(AppRoutes.startup, profiles: 0), AppRoutes.welcome);
+    expect(redirect(AppRoutes.home, profiles: 0), AppRoutes.welcome);
+    expect(redirect(AppRoutes.playlists, profiles: 0), AppRoutes.welcome);
+    expect(redirect(AppRoutes.welcome, profiles: 0), isNull);
     expect(redirect(AppRoutes.newProfile, profiles: 0), isNull);
+    expect(redirect(AppRoutes.sync, profiles: 0), isNull);
+  });
+
+  test('leaves the welcome screen once profiles arrive', () {
+    expect(redirect(AppRoutes.welcome), AppRoutes.profiles);
+    expect(redirect(AppRoutes.welcome, active: true), AppRoutes.home);
   });
 
   test('requires picking a profile without an active one', () {

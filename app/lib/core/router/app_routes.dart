@@ -1,5 +1,6 @@
 abstract final class AppRoutes {
   static const startup = '/startup';
+  static const welcome = '/welcome';
   static const home = '/';
   static const profiles = '/profiles';
   static const newProfile = '/profiles/new';

@@ -47,3 +47,4 @@ Decisions agreed with the project owner. Do not reopen them without the owner as
 | 2026-12-13 | Sync accounts       | Registration mode per server: open, invite codes, closed                   |
 | 2026-12-13 | Sync timing         | Sync on start, resume, 2 s after changes (30 s while playing), player close and background, network back, every 5 min; detail pages pull first |
 | 2026-12-13 | Sync recording      | Field changes recorded by SQLite triggers, also without an account (nothing is sent until one exists) |
+| 2026-12-13 | First start         | Welcome choice: new profile or connect to a sync server, marked as not the IPTV provider |

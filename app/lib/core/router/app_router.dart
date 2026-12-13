@@ -17,6 +17,7 @@ import '../../features/series/domain/series.dart';
 import '../../features/series/presentation/series_detail_screen.dart';
 import '../../features/startup/application/app_startup.dart';
 import '../../features/startup/presentation/startup_screen.dart';
+import '../../features/startup/presentation/welcome_screen.dart';
 import '../../features/sync/presentation/refresh_before_playback.dart';
 import '../../features/sync/presentation/sync_screen.dart';
 import '../../features/vod/presentation/vod_player_screen.dart';
@@ -101,6 +102,10 @@ GoRouter appRouter(Ref ref) {
             VodPlayerScreen(args: state.extra! as VodPlayerArgs),
       ),
       GoRoute(
+        path: AppRoutes.welcome,
+        builder: (context, state) => const WelcomeScreen(),
+      ),
+      GoRoute(
         path: AppRoutes.sync,
         builder: (context, state) => const SyncScreen(),
       ),
@@ -141,9 +146,14 @@ String? resolveRedirect(String location, RedirectInputs inputs) {
   if (!startupDone) {
     return location == AppRoutes.startup ? null : AppRoutes.startup;
   }
-  // First start: the user has to create a profile (PROF-2).
+  // First start: create a profile (PROF-2) or connect to a sync server,
+  // which brings the profiles (SYNC-10).
   if (!hasProfiles) {
-    return location == AppRoutes.newProfile ? null : AppRoutes.newProfile;
+    const allowed = {AppRoutes.welcome, AppRoutes.newProfile, AppRoutes.sync};
+    return allowed.contains(location) ? null : AppRoutes.welcome;
+  }
+  if (location == AppRoutes.welcome) {
+    return hasActiveProfile ? AppRoutes.home : AppRoutes.profiles;
   }
   final inProfiles = location.startsWith(AppRoutes.profiles);
   if (!hasActiveProfile && !inProfiles) return AppRoutes.profiles;

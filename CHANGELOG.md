@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Sync in the app (Settings, Sync): sign in or create a household account on your sync
   server; profiles, playlists, settings and the progress of movies and series stay equal on
   all devices, also after using a device offline. Local data is merged at the first sign-in.
+- First start without profiles offers a choice: create a new profile or connect to a sync
+  server.
 
 ## [0.1.2] - 2026-11-22
 

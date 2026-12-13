@@ -37,7 +37,9 @@ All requirements must be re-checked at the end of every unit of work (see `workf
 
 - PROF-1: Multiple user profiles with name and picture, shown as a profile picker like Netflix
   or Fire TV.
-- PROF-2: If no profile exists, the app starts with creating the first profile.
+- PROF-2: If no profile exists, the app starts with a choice: create the first profile, or
+  connect to a sync server that brings the profiles (clearly distinguished from the IPTV
+  provider).
 - PROF-3: Profile pictures: a bundled avatar set selectable with the D-pad, plus a custom image
   on platforms with a file picker.
 - PROF-4: Optional 4-digit PIN per profile.

@@ -573,7 +573,7 @@
   "syncStatusSignedOut": "Signed out – please sign in again",
   "syncStatusFailed": "Sync failed – trying again soon",
   "syncTitle": "Sync",
-  "syncIntro": "Keeps profiles, playlists, settings and the progress of movies and series equal on all your devices. You need a TiviBuddy sync server of your own, for example on a NAS. Playlist passwords are encrypted before they leave the device.",
+  "syncIntro": "Keeps profiles, playlists, settings and the progress of movies and series equal on all your devices. You need a TiviBuddy sync server of your own, for example on a NAS. Playlist passwords are encrypted before they leave the device. This is not the server of your IPTV provider; that one is entered as a playlist.",
   "syncServer": "Server address",
   "syncServerHint": "For example http://nas:8080",
   "syncUsername": "Account name",
@@ -618,5 +618,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "welcomeQuestion": "How do you want to start?",
+  "welcomeNewProfile": "Create a new profile",
+  "welcomeNewProfileHint": "Start fresh on this device. You add your IPTV playlist in the settings afterwards.",
+  "welcomeSync": "Connect to a sync server",
+  "welcomeSyncHint": "You already use TiviBuddy on another device and run your own TiviBuddy sync server, for example on your NAS? Then your profiles, playlists and progress come from there.",
+  "welcomeSyncNote": "This is not your IPTV provider: its address belongs in a playlist."
 }

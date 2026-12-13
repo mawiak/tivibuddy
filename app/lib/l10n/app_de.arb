@@ -268,7 +268,7 @@
   "syncStatusSignedOut": "Abgemeldet – bitte erneut anmelden",
   "syncStatusFailed": "Synchronisation fehlgeschlagen – neuer Versuch folgt",
   "syncTitle": "Synchronisation",
-  "syncIntro": "Hält Profile, Playlists, Einstellungen und den Fortschritt bei Filmen und Serien auf all deinen Geräten gleich. Dafür brauchst du einen eigenen TiviBuddy-Sync-Server, zum Beispiel auf einer NAS. Playlist-Passwörter werden verschlüsselt, bevor sie das Gerät verlassen.",
+  "syncIntro": "Hält Profile, Playlists, Einstellungen und den Fortschritt bei Filmen und Serien auf all deinen Geräten gleich. Dafür brauchst du einen eigenen TiviBuddy-Sync-Server, zum Beispiel auf einer NAS. Playlist-Passwörter werden verschlüsselt, bevor sie das Gerät verlassen. Das ist nicht der Server deines IPTV-Anbieters, den trägst du als Playlist ein.",
   "syncServer": "Server-Adresse",
   "syncServerHint": "Zum Beispiel http://nas:8080",
   "syncUsername": "Konto-Name",
@@ -296,5 +296,11 @@
   "syncErrorInviteRequired": "Der Server verlangt einen Einladungscode.",
   "syncErrorInviteInvalid": "Der Einladungscode ist falsch, schon benutzt oder abgelaufen.",
   "syncErrorClosed": "Auf diesem Server können keine Konten angelegt werden.",
-  "syncErrorOther": "Der Server meldet einen Fehler ({code})."
+  "syncErrorOther": "Der Server meldet einen Fehler ({code}).",
+  "welcomeQuestion": "Wie möchtest du starten?",
+  "welcomeNewProfile": "Neues Profil anlegen",
+  "welcomeNewProfileHint": "Starte neu auf diesem Gerät. Deine IPTV-Playlist trägst du danach in den Einstellungen ein.",
+  "welcomeSync": "Mit Sync-Server verbinden",
+  "welcomeSyncHint": "Du nutzt TiviBuddy schon auf einem anderen Gerät und hast einen eigenen TiviBuddy-Sync-Server, zum Beispiel auf deiner NAS? Dann kommen Profile, Playlists und Fortschritt von dort.",
+  "welcomeSyncNote": "Das ist nicht dein IPTV-Anbieter: dessen Adresse gehört in eine Playlist."
 }

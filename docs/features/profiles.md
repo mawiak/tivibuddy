@@ -4,8 +4,12 @@ Requirements: PROF-1 to PROF-6, SET-1, SYNC-7.
 
 ## Behaviour
 
-- **First start:** without any profile the app opens the profile editor. It cannot be cancelled;
-  back leaves the app. After saving, the new profile becomes active and home opens.
+- **First start:** without any profile the app opens a welcome screen with two choices:
+  create a new profile, or connect to a TiviBuddy sync server, which brings the profiles of the
+  household (see [sync](sync.md)). The sync choice states that it is not the IPTV provider,
+  whose address belongs in a playlist. Back from either choice returns to the welcome screen;
+  back there leaves the app. After saving the first profile it becomes active and home opens;
+  after signing in to an account with profiles, the profile picker opens.
 - **Profile picker:** shown on start when no default profile applies, and from the profile
   entry at the top of the side menu (TV) or the avatar in the app bar (phone). Back returns to
   the active profile, or leaves the app when none is active.
