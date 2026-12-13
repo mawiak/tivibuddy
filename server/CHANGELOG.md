@@ -1,16 +1,7 @@
 # Changelog of the sync server
 
-The sync server has its own version (`server/pubspec.yaml`) and is released with tags
-`server-vX.Y.Z`, independent of the app. Format: [Keep a Changelog](https://keepachangelog.com),
-versions: [Semantic Versioning](https://semver.org).
-
-## [Unreleased]
-
-### Added
-
-- Household accounts with open, invite or closed registration, device sessions and a sign-in
-  lock after repeated failures.
-- Push and pull of records with per-field last-write-wins merge and ordered change numbers.
-- End-to-end encrypted playlist passwords (the server stores only sealed values).
-- Operator commands: `invite`, `accounts`, `reset-password`, `delete-account`.
-- Docker image for amd64 and arm64, Compose file for a NAS.
+The sync server has its own version (`server/pubspec.yaml`), independent of the app. Releases
+are made automatically from Conventional Commits that touch the server or the shared sync
+package (`tool/server_release.sh`), tagged `server-vX.Y.Z`. Format:
+[Keep a Changelog](https://keepachangelog.com), versions:
+[Semantic Versioning](https://semver.org). Do not edit released sections by hand.

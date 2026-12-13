@@ -49,3 +49,4 @@ Decisions agreed with the project owner. Do not reopen them without the owner as
 | 2026-12-13 | Sync recording      | Field changes recorded by SQLite triggers, also without an account (nothing is sent until one exists) |
 | 2026-12-13 | First start         | Welcome choice: new profile or connect to a sync server, marked as not the IPTV provider |
 | 2026-12-13 | Server releases     | Own version and tags `server-vX.Y.Z` (image X.Y.Z, X.Y, latest); develop server changes publish edge; no GitHub release for the server |
+| 2026-12-13 | Server releases (2) | Automatic from Conventional Commits touching server or sync package: version, changelog, tag `server-vX.Y.Z`, GitHub release with Linux binaries (never latest), image X.Y.Z, X.Y, latest; replaces manual tags and edge |

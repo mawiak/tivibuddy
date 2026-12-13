@@ -1,0 +1,139 @@
+name: Server release
+
+# Releases the sync server automatically when it changes (see
+# docs/release-process.md): tool/server_release.sh reads the Conventional
+# Commits since the last server-vX.Y.Z tag that touch the server or the
+# shared sync package. feat, fix, perf and breaking changes make a release;
+# docs, tests and chores do not. App changes never build a server.
+#
+# A release: tests against PostgreSQL, version and changelog commit, tag
+# server-vX.Y.Z, GitHub release with Linux binaries (never marked latest:
+# "latest" stays the app for the in-app update and the Downloader link),
+# and the image ghcr.io/<owner>/tivibuddy-server as X.Y.Z, X.Y and latest.
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - server/**
+      - packages/tivibuddy_sync/**
+      - tool/server_release.sh
+      - .github/workflows/server-release.yml
+  workflow_dispatch:
+
+concurrency:
+  group: server-release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: tivibuddy_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: next
+        run: |
+          tool/server_release.sh | tee -a "$GITHUB_OUTPUT"
+      - if: steps.next.outputs.version != ''
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.13.7
+      - name: Test
+        if: steps.next.outputs.version != ''
+        working-directory: server
+        env:
+          TEST_DATABASE_URL: postgres://postgres:test@localhost:5432/tivibuddy_test?sslmode=disable
+        run: |
+          dart pub get
+          dart analyze --fatal-infos
+          dart test
+      - name: Version, changelog and tag
+        if: steps.next.outputs.version != ''
+        env:
+          VERSION: ${{ steps.next.outputs.version }}
+        run: |
+          tool/server_release.sh --apply > /dev/null
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add server/pubspec.yaml server/CHANGELOG.md
+          git commit -m "chore(server): release ${VERSION}"
+          git tag "server-v${VERSION}"
+          # develop may have moved on while the tests ran.
+          git pull --rebase origin develop
+          git tag -f "server-v${VERSION}"
+          git push origin HEAD:develop "server-v${VERSION}"
+      - name: Linux binaries
+        if: steps.next.outputs.version != ''
+        working-directory: server
+        env:
+          VERSION: ${{ steps.next.outputs.version }}
+        run: |
+          mkdir -p ../dist
+          for arch in x64 arm64; do
+            name="tivibuddy-server-${VERSION}-linux-${arch}"
+            mkdir -p "/tmp/${name}"
+            dart compile exe bin/server.dart --target-os=linux --target-arch="${arch}" \
+              -DVERSION="${VERSION}" -o "/tmp/${name}/tivibuddy-server"
+            cp README.md CHANGELOG.md docker-compose.yml .env.example ../LICENSE "/tmp/${name}/"
+            tar -C /tmp -czf "../dist/${name}.tar.gz" "${name}"
+          done
+          (cd ../dist && sha256sum *.tar.gz > SHA256SUMS)
+      - name: GitHub release
+        if: steps.next.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.next.outputs.version }}
+          NOTES: ${{ steps.next.outputs.notes }}
+        run: |
+          {
+            echo "Sync server for TiviBuddy. Docker: \`ghcr.io/${GITHUB_REPOSITORY_OWNER}/tivibuddy-server:${VERSION}\`."
+            echo "Installation: https://github.com/${GITHUB_REPOSITORY}/wiki/Sync-Server"
+            echo
+            cat "${NOTES}"
+          } > /tmp/notes.md
+          gh release create "server-v${VERSION}" dist/* \
+            --title "Sync server ${VERSION}" --notes-file /tmp/notes.md --latest=false
+      - if: steps.next.outputs.version != ''
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/tivibuddy-server
+          tags: |
+            type=raw,value=${{ steps.next.outputs.version }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ steps.next.outputs.version }}
+            type=raw,value=latest
+      - if: steps.next.outputs.version != ''
+        uses: docker/setup-buildx-action@v3
+      - if: steps.next.outputs.version != ''
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - if: steps.next.outputs.version != ''
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: server/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          build-args: VERSION=${{ steps.next.outputs.version }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

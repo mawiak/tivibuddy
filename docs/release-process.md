@@ -64,33 +64,41 @@ Other platforms (iOS, macOS, Windows, Linux, web) follow later.
 
 ## Sync server
 
-The sync server is versioned on its own: `server/pubspec.yaml` holds its version and
-`server/CHANGELOG.md` its changes. App releases never build a server image.
+The sync server is versioned and released on its own, automatically. App releases never build
+a server, and server releases never become the "latest" GitHub release (the in-app update and
+the Downloader link read that one).
 
-`.github/workflows/server-image.yml` builds the image for `linux/amd64` and `linux/arm64` and
-publishes it as `ghcr.io/mawiak/tivibuddy-server`:
+`.github/workflows/server-release.yml` runs on every push to `develop` that touches `server/`,
+`packages/tivibuddy_sync/`, `tool/server_release.sh` or the workflow:
 
-| Event                                                            | Tags                     |
-|------------------------------------------------------------------|--------------------------|
-| Push to `develop` that changes `server/`, `packages/tivibuddy_sync/` or the workflow | `edge`                   |
-| Tag `server-vX.Y.Z` (must match `server/pubspec.yaml`)           | `X.Y.Z`, `X.Y`, `latest` |
+1. `tool/server_release.sh` reads the Conventional Commits since the last `server-vX.Y.Z` tag
+   that touch the server or the shared sync package (the server is built from it):
 
-The binary reports the version (`/api/v1/info`): `X.Y.Z` for a release, `X.Y.Z-edge.<commit>`
-for `edge`. Changes of the shared sync package count as server changes, because the server is
-built from it.
+   | Commits                                   | Release                                  |
+   |-------------------------------------------|------------------------------------------|
+   | `feat`                                    | minor version                            |
+   | `fix`, `perf`                             | patch version                            |
+   | `type!:` or `BREAKING CHANGE` in the body | major version (minor while below 1.0.0)  |
+   | only `docs`, `test`, `chore`, `ci`, ...   | no release, nothing is built             |
 
-To release the server: move the `Unreleased` section of `server/CHANGELOG.md` to the new
-version, set the version in `server/pubspec.yaml`, commit
-(`chore(server): release X.Y.Z`), then tag and push:
+2. With a release: analyze and test against PostgreSQL, then a commit by
+   `github-actions[bot]` (`chore(server): release X.Y.Z`) that sets the version in
+   `server/pubspec.yaml` and adds the generated section to `server/CHANGELOG.md`, and the tag
+   `server-vX.Y.Z`.
+3. A GitHub release "Sync server X.Y.Z" (not marked latest) with the changelog section and
+   Linux binaries for x64 and arm64 (`tivibuddy-server-X.Y.Z-linux-<arch>.tar.gz`, with
+   `SHA256SUMS`).
+4. The image `ghcr.io/mawiak/tivibuddy-server` for `linux/amd64` and `linux/arm64`, tagged
+   `X.Y.Z`, `X.Y` and `latest`.
 
-    git tag server-vX.Y.Z && git push origin develop server-vX.Y.Z
-
-No GitHub release is created for the server, so "latest release" stays the app (the in-app
-update and the Downloader link depend on it). Users of the Compose file update with
-`docker compose pull && docker compose up -d`, or pin `TIVIBUDDY_VERSION` to a release.
+The first release takes the version in `server/pubspec.yaml` (0.1.0). The binary reports its
+version at `/api/v1/info`; local builds report `dev`. Write commit subjects for server changes
+so they read well in a changelog: they become its lines. `tool/server_release.sh` without
+arguments shows the next version and its notes without changing anything.
 
 The package on the GitHub Container Registry has to be public once (package settings), so a NAS
-can pull it without signing in.
+can pull it without signing in. Installation guides are in the
+[wiki](https://github.com/mawiak/tivibuddy/wiki/Sync-Server) (source: `docs/wiki/`).
 
 ## Signing
 
