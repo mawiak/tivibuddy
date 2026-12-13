@@ -1,0 +1,8 @@
+**
+!packages/tivibuddy_sync/pubspec.yaml
+!packages/tivibuddy_sync/pubspec.lock
+!packages/tivibuddy_sync/lib/**
+!server/pubspec.yaml
+!server/pubspec.lock
+!server/bin/**
+!server/lib/**

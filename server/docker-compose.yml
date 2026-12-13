@@ -1,0 +1,36 @@
+# TiviBuddy sync server with PostgreSQL, for example on a Synology NAS.
+# Copy this file and .env.example (as .env) into one folder, set a password
+# in .env and run: docker compose up -d
+# See server/README.md.
+
+services:
+  server:
+    image: ghcr.io/mawiak/tivibuddy-server:${TIVIBUDDY_VERSION:-latest}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_USER: tivibuddy
+      POSTGRES_DB: tivibuddy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      REGISTRATION: ${REGISTRATION:-invite}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+    ports:
+      - "${PORT:-8080}:8080"
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tivibuddy
+      POSTGRES_DB: tivibuddy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - ./data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tivibuddy -d tivibuddy"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
