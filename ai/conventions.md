@@ -14,7 +14,9 @@
 - `packages/` shared pure Dart packages used by app and server (for example sync contracts).
 - `tool/` scripts.
 
-The repository is a Dart pub workspace so shared packages resolve without publishing.
+The app is the only member of the Dart pub workspace. Pure Dart code (`packages/`, `server/`)
+resolves on its own and is used by the app through a path dependency, because the Flutter SDK
+pins `test_api` to versions that `package:test` cannot share with `build_runner`.
 
 ## Code
 
