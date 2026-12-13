@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Sync server (`server/`): household accounts with invite codes, push and pull of profiles,
+  playlists, settings and viewing progress with per-field conflict resolution, end-to-end
+  encrypted playlist passwords; Docker image for amd64 and arm64 with a Compose file for a
+  NAS. The app does not use it yet.
+
 ## [0.1.2] - 2026-11-22
 
 ### Added

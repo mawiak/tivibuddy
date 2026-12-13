@@ -59,8 +59,9 @@ so every device and the server pick the same winner.
   with roughly the real time of the change.
 - When a device receives stamps, its clock moves past the highest one, so its next change
   is newer than everything it has seen.
-- The server rejects stamps more than five minutes in the future and stamps such a change
-  with its own time instead, so a broken clock cannot win forever.
+- The server does not accept stamps more than five minutes in the future: it stamps such a
+  change with its own time and returns the new stamps, which the device takes over. A broken
+  clock cannot win forever.
 
 ## Conflict rule
 
@@ -85,11 +86,15 @@ deleted profile or playlist are hidden by the app and cleaned up after 90 days.
 All requests are HTTPS JSON below `/api/v1`, authenticated with a device token.
 
 - `POST /sync/push` with up to 500 records, each with its changed fields and their stamps.
-  The server merges field by field in one transaction per batch and answers with the new
-  cursor.
+  The server merges field by field in one transaction per batch and answers with its clock
+  and any replaced stamps.
 - `GET /sync/pull?since=<cursor>&limit=<n>` returns the records that changed after the
   cursor, with all fields and stamps, ordered by change number, plus the next cursor and
   whether more is waiting.
+
+The server stores records generically: it checks entity and field names, ids and sizes, but
+not which fields an entity has. An older server therefore keeps working with a newer app
+that synchronizes more.
 
 Each household has a change counter. Every record the server stores gets the next number,
 taken under a row lock of the household, so numbers are never committed out of order and a
@@ -134,20 +139,22 @@ Signing out keeps all local data and stops writing the outbox.
   only wrapped with the encryption key. All devices of the household derive the same key from
   the same password and unwrap the data key, so playlists work right after sign-in
   (SYNC-6).
-- Changing the password wraps the data key again; nothing else is re-encrypted.
-- If the password is forgotten, the operator can reset the account. Profiles, settings and
-  progress stay; playlist passwords cannot be read any more and have to be entered once
-  again on one device.
+- Changing the password needs the current one and wraps the data key again; nothing else is
+  re-encrypted. Signed-in devices stay signed in.
+- If the password is forgotten, the operator sets a new one (`reset-password`). This creates
+  a new data key and signs out all devices. Profiles, settings and progress stay. A device
+  that still has the playlist passwords in its secure storage encrypts them with the new key
+  when it signs in again; otherwise they are entered once more on one device.
 - Sign-in returns a device token (random, stored only as a hash). Devices are listed and can
   be signed out in the app.
 
 ## Server operation
 
-- Native Dart binary in a minimal image (about 20 to 30 MB, about 20 MB of RAM when idle).
+- Native Dart binary in a minimal image (18 MB, about 10 MB of RAM when idle).
 - Stateless: several instances can run behind a load balancer on one PostgreSQL database.
   All tables are keyed and indexed by household.
 - Configuration through environment variables (database URL, registration mode, port).
-  Database migrations run at start.
+  Database migrations run at start. Operation guide: [`server/README.md`](../server/README.md).
 - TLS is terminated by a reverse proxy (for example the one built into Synology DSM).
 - `docker-compose.yml` with server and PostgreSQL for a NAS; images for amd64 and arm64 on
   the GitHub Container Registry.
