@@ -300,10 +300,12 @@ final class SessionResponse {
 }
 
 /// Changes the account password. The data key stays the same and is only
-/// wrapped again.
+/// wrapped again. Needs the current password as well as the session, so a
+/// stolen device token cannot lock the household out.
 final class ChangePasswordRequest {
   /// Creates a request.
   const ChangePasswordRequest({
+    required this.currentAuthKey,
     required this.authKey,
     required this.salt,
     required this.kdf,
@@ -314,12 +316,16 @@ final class ChangePasswordRequest {
   factory ChangePasswordRequest.fromJson(Object? json) {
     final map = _object(json);
     return ChangePasswordRequest(
+      currentAuthKey: _string(map, 'currentAuthKey'),
       authKey: _string(map, 'authKey'),
       salt: _string(map, 'salt'),
       kdf: KdfParams.fromJson(map['kdf']),
       wrappedDataKey: _string(map, 'wrappedDataKey'),
     );
   }
+
+  /// Authentication key of the current password, base64.
+  final String currentAuthKey;
 
   /// New authentication key, base64.
   final String authKey;
@@ -335,6 +341,7 @@ final class ChangePasswordRequest {
 
   /// Wire form.
   Map<String, Object?> toJson() => {
+    'currentAuthKey': currentAuthKey,
     'authKey': authKey,
     'salt': salt,
     'kdf': kdf.toJson(),
