@@ -9,13 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Sync server (`server/`): household accounts with invite codes, push and pull of profiles,
-  playlists, settings and viewing progress with per-field conflict resolution, end-to-end
-  encrypted playlist passwords; Docker image for amd64 and arm64 with a Compose file for a
-  NAS.
-- Sync in the app (Settings, Sync): sign in or create a household account on your sync
-  server; profiles, playlists, settings and the progress of movies and series stay equal on
-  all devices, also after using a device offline. Local data is merged at the first sign-in.
+- Sync in the app (Settings, Sync): sign in or create a household account on your own
+  TiviBuddy sync server (released separately, see `server/CHANGELOG.md`); profiles,
+  playlists, settings and the progress of movies and series stay equal on all devices, also
+  after using a device offline. Local data is merged at the first sign-in.
 - First start without profiles offers a choice: create a new profile or connect to a sync
   server.
 

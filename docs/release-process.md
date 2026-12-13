@@ -60,7 +60,37 @@ diagnostic reports show next to the version. Local builds pass `tool/git_commit.
 Version codes are the seconds since 2026-01-01 (`tool/build_number.sh`), so every build, local
 or CI, installs over older ones. Split APKs add up to 4000 for their ABI.
 
-Other platforms (iOS, macOS, Windows, Linux, web) and the sync server image follow later.
+Other platforms (iOS, macOS, Windows, Linux, web) follow later.
+
+## Sync server
+
+The sync server is versioned on its own: `server/pubspec.yaml` holds its version and
+`server/CHANGELOG.md` its changes. App releases never build a server image.
+
+`.github/workflows/server-image.yml` builds the image for `linux/amd64` and `linux/arm64` and
+publishes it as `ghcr.io/mawiak/tivibuddy-server`:
+
+| Event                                                            | Tags                     |
+|------------------------------------------------------------------|--------------------------|
+| Push to `develop` that changes `server/`, `packages/tivibuddy_sync/` or the workflow | `edge`                   |
+| Tag `server-vX.Y.Z` (must match `server/pubspec.yaml`)           | `X.Y.Z`, `X.Y`, `latest` |
+
+The binary reports the version (`/api/v1/info`): `X.Y.Z` for a release, `X.Y.Z-edge.<commit>`
+for `edge`. Changes of the shared sync package count as server changes, because the server is
+built from it.
+
+To release the server: move the `Unreleased` section of `server/CHANGELOG.md` to the new
+version, set the version in `server/pubspec.yaml`, commit
+(`chore(server): release X.Y.Z`), then tag and push:
+
+    git tag server-vX.Y.Z && git push origin develop server-vX.Y.Z
+
+No GitHub release is created for the server, so "latest release" stays the app (the in-app
+update and the Downloader link depend on it). Users of the Compose file update with
+`docker compose pull && docker compose up -d`, or pin `TIVIBUDDY_VERSION` to a release.
+
+The package on the GitHub Container Registry has to be public once (package settings), so a NAS
+can pull it without signing in.
 
 ## Signing
 

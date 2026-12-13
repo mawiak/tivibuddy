@@ -1,13 +1,20 @@
 name: Server image
 
-# Builds the sync server image for amd64 and arm64 and publishes it on the
-# GitHub Container Registry: a tag vX.Y.Z as X.Y.Z and latest, a push to
-# develop that touches the server as edge.
+# The sync server has its own version (server/pubspec.yaml) and its own
+# tags, so app releases never build a server image:
+#
+# - a tag server-vX.Y.Z publishes X.Y.Z, X.Y and latest; the tag must match
+#   the version in server/pubspec.yaml;
+# - a push to develop that changes the server or the shared sync package
+#   publishes edge, for trying changes before a release.
+#
+# No GitHub release is created: "latest release" stays the app, which the
+# in-app update and the Downloader link rely on.
 
 on:
   push:
     branches: [develop]
-    tags: ['v*.*.*']
+    tags: ['server-v*.*.*']
     paths:
       - server/**
       - packages/tivibuddy_sync/**
@@ -23,27 +30,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - id: version
+        run: |
+          declared="$(sed -n 's/^version: *//p' server/pubspec.yaml)"
+          if [[ "${GITHUB_REF}" == refs/tags/server-v* ]]; then
+            tagged="${GITHUB_REF_NAME#server-v}"
+            if [[ "${tagged}" != "${declared}" ]]; then
+              echo "::error::Tag ${GITHUB_REF_NAME} does not match server/pubspec.yaml version ${declared}"
+              exit 1
+            fi
+            echo "value=${tagged}" >> "$GITHUB_OUTPUT"
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=${declared}-edge.${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          fi
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/tivibuddy-server
+          tags: |
+            type=raw,value=${{ steps.version.outputs.value }},enable=${{ steps.version.outputs.release }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ steps.version.outputs.value }},enable=${{ steps.version.outputs.release }}
+            type=raw,value=latest,enable=${{ steps.version.outputs.release }}
+            type=raw,value=edge,enable=${{ steps.version.outputs.release != 'true' }}
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - id: meta
-        uses: docker/metadata-action@v5
-        with:
-          images: ghcr.io/${{ github.repository_owner }}/tivibuddy-server
-          tags: |
-            type=semver,pattern={{version}}
-            type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/v') }}
-            type=raw,value=edge,enable=${{ github.ref == 'refs/heads/develop' }}
-      - id: version
-        run: |
-          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
-            echo "value=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
-          else
-            echo "value=edge-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
-          fi
       - uses: docker/build-push-action@v6
         with:
           context: .

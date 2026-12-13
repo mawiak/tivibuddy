@@ -6,7 +6,9 @@ household. The app works without it; sync is optional. Design: [`docs/sync.md`](
 - Native binary in a 18 MB image, about 10 MB of RAM when idle.
 - PostgreSQL as the only dependency. Stateless, so several instances can run behind a load
   balancer on one database.
-- Images for `linux/amd64` and `linux/arm64` on `ghcr.io/mawiak/tivibuddy-server`.
+- Images for `linux/amd64` and `linux/arm64` on `ghcr.io/mawiak/tivibuddy-server`: `latest`
+  and `X.Y.Z` for releases, `edge` for the newest development state. Changes:
+  [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Quick start with Docker Compose
 
