@@ -192,8 +192,12 @@ class FakeSyncSecrets implements SyncSecrets {
 /// A device with its own database, the real repositories and the sync
 /// service against a [FakeSyncServer].
 class TestDevice {
-  TestDevice(this.server, this.name)
-    : db = AppDatabase(NativeDatabase.memory()) {
+  TestDevice(
+    this.server,
+    this.name, {
+    SyncRemote Function(String url)? remoteFor,
+    this.username = 'home',
+  }) : db = AppDatabase(NativeDatabase.memory()) {
     profiles = DriftProfileRepository(db);
     playlists = DriftPlaylistRepository(db);
     movies = DriftMovieRepository(db);
@@ -204,14 +208,15 @@ class TestDevice {
       state: SyncStateStore(db),
       secrets: secrets,
       credentials: credentials,
-      remoteFor: (_) => server.remote(),
+      remoteFor: remoteFor ?? (_) => server!.remote(),
       clearPlaylistCache: (id) async => clearedCaches.add(id),
       deriveKeys: _fastKeys,
     );
   }
 
-  final FakeSyncServer server;
+  final FakeSyncServer? server;
   final String name;
+  final String username;
   final AppDatabase db;
   final secrets = FakeSyncSecrets();
   final credentials = FakeCredentialStore();
@@ -241,16 +246,19 @@ class TestDevice {
     );
   }
 
-  Future<void> register() => sync.register(
-    serverUrl: 'http://server',
-    username: 'home',
+  Future<void> register({String serverUrl = 'http://server'}) => sync.register(
+    serverUrl: serverUrl,
+    username: username,
     password: 'secret',
     deviceName: name,
   );
 
-  Future<void> signIn({String password = 'secret'}) => sync.signIn(
-    serverUrl: 'http://server',
-    username: 'home',
+  Future<void> signIn({
+    String password = 'secret',
+    String serverUrl = 'http://server',
+  }) => sync.signIn(
+    serverUrl: serverUrl,
+    username: username,
     password: password,
     deviceName: name,
   );

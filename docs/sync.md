@@ -100,17 +100,37 @@ Each household has a change counter. Every record the server stores gets the nex
 taken under a row lock of the household, so numbers are never committed out of order and a
 pull never misses a change.
 
-The app syncs after start, when it comes back to the foreground, two seconds after a local
-change (debounced, so playback progress does not cause a request every few seconds) and
-every five minutes. A sync pushes the outbox first and pulls afterwards; because both sides
-apply the same merge rule, the order does not change the result.
+## When the app syncs
 
-## Offline and outbox
+| Trigger                                         | Action                                         |
+|-------------------------------------------------|------------------------------------------------|
+| Start of the app, back in the foreground        | Pull, then push                                |
+| Two seconds after a local change                | Push (and pull); at most every 30 s while a video plays in full screen, so a power cut loses little |
+| A player closes, the app goes to the background | Push what is pending right away                |
+| A movie or series detail page opens             | Pull, so the resume position includes other devices (skipped when the last pull is younger than ten seconds) |
+| The network comes back after a failed sync      | Pull, then push                                |
+| Every five minutes while the app runs           | Pull, then push                                |
 
-Local edits are written to the database and, in the same transaction, to an outbox with
-their field stamps. Without a sync account the outbox is not written (SYNC-1). Failed pushes
-stay in the outbox and are retried with backoff. Pulled records are merged with the same
-rule as on the server, using a local table of field stamps.
+A failed sync is retried after 5 s, 15 s, 1 min and then every 5 min. A cycle pulls and merges
+first and pushes afterwards; both sides apply the same merge rule, so the order does not
+change the result. Nothing runs while the app is closed: the outbox survives restarts and is
+sent on the next start.
+
+## Outbox
+
+SQLite triggers on the synchronized tables (`sync_schema.dart`) write every change of a
+synchronized column to `sync_fields`: entity, record, field, the device time of the change and
+no stamp yet. Every write path is covered, including bulk updates. Before a sync the engine
+gives these rows their hybrid logical clock stamps in the order the changes happened, so a
+change made offline keeps its real time. Rows marked pending are the outbox; a push sends the
+current values of their fields and clears the mark unless the field changed again meanwhile.
+
+The playlist password lives in secure storage, outside the triggers; saving a playlist marks
+it changed explicitly.
+
+Changes are recorded even without an account, so the first sign-in sends correct field times;
+nothing leaves the device until an account is set up (SYNC-1). Records pulled from the server
+are written with the server stamps and are not sent back.
 
 ## First sync of a device (merge)
 
@@ -125,7 +145,8 @@ When a device with local data signs in (SYNC-3):
 5. Everything local goes into the outbox with its existing stamps and is pushed. The merge
    rule decides per field, so the newest progress of both sides survives.
 
-Signing out keeps all local data and stops writing the outbox.
+Signing out keeps all local data and stops syncing. Signing in again, also to another
+account, sends everything local once more.
 
 ## Accounts and encryption
 

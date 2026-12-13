@@ -15,6 +15,7 @@
   - [Movies](features/movies.md)
   - [Series](features/series.md)
   - [Search](features/search.md)
+  - [Sync](features/sync.md)
 - [Release process](release-process.md)
 
 AI agent guidelines and the full requirement list are in [`../ai/`](../ai/README.md).
