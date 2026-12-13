@@ -9,6 +9,7 @@ import 'package:tivibuddy/core/database/app_database.dart';
 import 'package:tivibuddy/core/input/tv_shortcuts.dart';
 import 'package:tivibuddy/core/theme/app_theme.dart';
 import 'package:tivibuddy/features/playlists/data/playlist_data_providers.dart';
+import 'package:tivibuddy/features/sync/data/sync_data_providers.dart';
 import 'package:tivibuddy/features/updates/data/update_data_providers.dart';
 import 'package:tivibuddy/features/updates/domain/app_release.dart';
 import 'package:tivibuddy/features/updates/domain/update_source.dart';
@@ -47,6 +48,8 @@ ProviderContainer _createContainer(
       ),
       // No GitHub requests from tests; the home screen checks for updates.
       updateSourceProvider.overrideWithValue(const NoUpdates()),
+      // No network plugin in tests.
+      networkChangesProvider.overrideWithValue(Stream<bool>.empty),
       ...overrides,
     ],
   );

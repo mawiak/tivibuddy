@@ -6,6 +6,7 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/player/application/player_settings_providers.dart';
 import 'features/settings/application/settings_providers.dart';
+import 'features/sync/application/sync_controller.dart';
 import 'l10n/app_localizations.dart';
 
 class TiviBuddyApp extends ConsumerWidget {
@@ -15,6 +16,8 @@ class TiviBuddyApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Loads the stored player settings before the first playback.
     ref.listen(playerSettingsControllerProvider, (_, _) {});
+    // Starts syncing when an account is set up (SYNC-1).
+    ref.listen(syncControllerProvider, (_, _) {});
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,

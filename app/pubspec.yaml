@@ -9,6 +9,7 @@ environment:
 resolution: workspace
 
 dependencies:
+  connectivity_plus: ^7.3.2
   crypto: ^3.0.8
   cryptography: ^2.9.0
   device_info_plus: ^13.3.0

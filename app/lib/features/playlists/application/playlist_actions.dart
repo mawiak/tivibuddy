@@ -4,6 +4,7 @@ import '../../live_tv/data/live_tv_data_providers.dart';
 import '../../movies/data/movie_data_providers.dart';
 import '../../profiles/application/profile_providers.dart';
 import '../../series/data/series_data_providers.dart';
+import '../../sync/data/sync_data_providers.dart';
 import '../data/playlist_data_providers.dart';
 import '../domain/connection_test.dart';
 import '../domain/playlist.dart';
@@ -107,9 +108,12 @@ class PlaylistActions {
       savedId = id;
     }
 
-    await _ref
-        .read(credentialStoreProvider)
-        .writePassword(savedId, input.password);
+    final credentials = _ref.read(credentialStoreProvider);
+    if (await credentials.readPassword(savedId) != input.password) {
+      await credentials.writePassword(savedId, input.password);
+      // Secure storage is outside the database triggers.
+      await _ref.read(localSyncStoreProvider).markPasswordChanged(savedId);
+    }
     if (account != null) await repository.saveAccountInfo(savedId, account);
     return (await repository.findById(savedId))!;
   }

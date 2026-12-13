@@ -13,6 +13,24 @@ import '../domain/sync_remote.dart';
 import '../domain/sync_secrets.dart';
 import '../domain/sync_status.dart';
 
+/// What a sync cycle did.
+final class SyncOutcome {
+  const SyncOutcome({
+    this.pulled = 0,
+    this.pushed = 0,
+    this.renamedProfiles = const {},
+  });
+
+  /// Records taken over from the server.
+  final int pulled;
+
+  /// Records sent to the server.
+  final int pushed;
+
+  /// Local profile ids replaced by server ids at the first sign-in.
+  final Map<String, String> renamedProfiles;
+}
+
 /// Account sign-in and the sync cycle: pull, merge, push (see
 /// `docs/sync.md`). Pure orchestration; the controller decides when.
 class SyncService {
@@ -187,11 +205,13 @@ class SyncService {
   /// One sync cycle: pull and merge, then push the outbox. With
   /// [pullOnly], only the pull runs (before playback). Throws
   /// [SyncUnreachableException] or [SyncRemoteException].
-  Future<void> sync({bool pullOnly = false}) async {
+  Future<SyncOutcome> sync({bool pullOnly = false}) async {
     final url = await state.get(SyncStateStore.serverUrl);
     final token = await secrets.readToken();
     final dataKeyText = await secrets.readDataKey();
-    if (url == null || token == null || dataKeyText == null) return;
+    if (url == null || token == null || dataKeyText == null) {
+      return const SyncOutcome();
+    }
     final remote = remoteFor(url)..token = token;
     final dataKey = SecretKey(base64Decode(dataKeyText));
     final clock = await _loadClock();
@@ -203,19 +223,25 @@ class SyncService {
           ? 0
           : int.tryParse(await state.get(SyncStateStore.cursor) ?? '') ?? 0;
       final pulled = await _pullAll(remote, clock, cursor);
+      var renamed = const <String, String>{};
       if (merge) {
-        await _mergeIdentities(pulled.records);
+        renamed = await _mergeIdentities(pulled.records);
         await store.stampChanges(clock);
       }
-      await _apply(pulled.records, clock, dataKey);
+      final applied = await _apply(pulled.records, clock, dataKey);
       await state.setAll({
         SyncStateStore.cursor: '${pulled.cursor}',
         if (merge) SyncStateStore.needsMerge: null,
       });
-      if (!pullOnly) await _pushAll(remote, clock, dataKey);
+      final pushed = pullOnly ? 0 : await _pushAll(remote, clock, dataKey);
       await state.set(
         SyncStateStore.lastSyncAt,
         _clock().toUtc().toIso8601String(),
+      );
+      return SyncOutcome(
+        pulled: applied,
+        pushed: pushed,
+        renamedProfiles: renamed,
       );
     } on SyncRemoteException catch (error) {
       if (error.isUnauthorized) {
@@ -278,7 +304,7 @@ class SyncService {
     }
   }
 
-  Future<void> _apply(
+  Future<int> _apply(
     List<SyncRecord> records,
     HlcClock clock,
     SecretKey dataKey,
@@ -305,14 +331,16 @@ class SyncService {
         }
       }
     }
+    return changes.applied;
   }
 
-  Future<void> _pushAll(
+  Future<int> _pushAll(
     SyncRemote remote,
     HlcClock clock,
     SecretKey dataKey,
   ) async {
     await store.stampChanges(clock);
+    var pushed = 0;
     while (true) {
       final records = await store.pendingRecords(
         sealPassword: (id) async {
@@ -322,20 +350,21 @@ class SyncService {
               : SecretBoxes.sealPlaylistPassword(password, dataKey, id);
         },
       );
-      if (records.isEmpty) return;
+      if (records.isEmpty) return pushed;
       final response = await remote.push(PushRequest(records));
+      pushed += records.length;
       await store.markSent(records);
       await store.applyRestamped(response.restamped);
       for (final record in response.restamped) {
         if (record.latestStamp case final stamp?) clock.receive(stamp);
       }
-      if (records.length < SyncApi.maxBatch) return;
+      if (records.length < SyncApi.maxBatch) return pushed;
     }
   }
 
   /// First sign-in: local profiles and playlists that match server ones
   /// take over the server ids (SYNC-10).
-  Future<void> _mergeIdentities(List<SyncRecord> remote) async {
+  Future<Map<String, String>> _mergeIdentities(List<SyncRecord> remote) async {
     String? text(SyncRecord record, String field) =>
         record.fields[field]?.value as String?;
     bool live(SyncRecord record) => record.fields['deleted']?.value != true;
@@ -386,5 +415,6 @@ class SyncService {
         await store.markPasswordChanged(to);
       }
     }
+    return profileIds;
   }
 }
