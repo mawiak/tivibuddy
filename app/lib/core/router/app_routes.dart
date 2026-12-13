@@ -11,6 +11,7 @@ abstract final class AppRoutes {
   static const seriesDetail = '/series/detail';
   static const vodPlayer = '/vod/play';
   static const about = '/settings/about';
+  static const sync = '/settings/sync';
   static const playlists = '/settings/playlists';
   static const newPlaylist = '/settings/playlists/new';
 

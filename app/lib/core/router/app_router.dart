@@ -17,6 +17,8 @@ import '../../features/series/domain/series.dart';
 import '../../features/series/presentation/series_detail_screen.dart';
 import '../../features/startup/application/app_startup.dart';
 import '../../features/startup/presentation/startup_screen.dart';
+import '../../features/sync/presentation/refresh_before_playback.dart';
+import '../../features/sync/presentation/sync_screen.dart';
 import '../../features/vod/presentation/vod_player_screen.dart';
 import 'app_routes.dart';
 
@@ -83,18 +85,24 @@ GoRouter appRouter(Ref ref) {
       ),
       GoRoute(
         path: AppRoutes.movieDetail,
-        builder: (context, state) =>
-            MovieDetailScreen(movie: state.extra! as Movie),
+        builder: (context, state) => RefreshBeforePlayback(
+          child: MovieDetailScreen(movie: state.extra! as Movie),
+        ),
       ),
       GoRoute(
         path: AppRoutes.seriesDetail,
-        builder: (context, state) =>
-            SeriesDetailScreen(series: state.extra! as Series),
+        builder: (context, state) => RefreshBeforePlayback(
+          child: SeriesDetailScreen(series: state.extra! as Series),
+        ),
       ),
       GoRoute(
         path: AppRoutes.vodPlayer,
         builder: (context, state) =>
             VodPlayerScreen(args: state.extra! as VodPlayerArgs),
+      ),
+      GoRoute(
+        path: AppRoutes.sync,
+        builder: (context, state) => const SyncScreen(),
       ),
       GoRoute(
         path: AppRoutes.about,

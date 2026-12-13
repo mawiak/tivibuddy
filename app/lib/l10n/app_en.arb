@@ -556,5 +556,67 @@
   "vodSortNameAscending": "Name A–Z",
   "vodSortNameDescending": "Name Z–A",
   "vodSortRating": "Rating",
-  "vodSortYear": "Release year"
+  "vodSortYear": "Release year",
+  "settingsSync": "Sync",
+  "syncStatusOff": "Off – data stays on this device",
+  "syncStatusNever": "Signed in, not synced yet",
+  "syncStatusSynced": "Synced {time}",
+  "@syncStatusSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncStatusSyncing": "Syncing …",
+  "syncStatusOffline": "Server not reachable – changes are waiting",
+  "syncStatusSignedOut": "Signed out – please sign in again",
+  "syncStatusFailed": "Sync failed – trying again soon",
+  "syncTitle": "Sync",
+  "syncIntro": "Keeps profiles, playlists, settings and the progress of movies and series equal on all your devices. You need a TiviBuddy sync server of your own, for example on a NAS. Playlist passwords are encrypted before they leave the device.",
+  "syncServer": "Server address",
+  "syncServerHint": "For example http://nas:8080",
+  "syncUsername": "Account name",
+  "syncPassword": "Password",
+  "syncPasswordHint": "At least 8 characters. Keep it safe: without it, synced playlist passwords cannot be recovered.",
+  "syncInviteCode": "Invite code",
+  "syncInviteCodeHint": "Only to create an account, if the server asks for one",
+  "syncSignIn": "Sign in",
+  "syncRegister": "Create account",
+  "syncSignOut": "Sign out",
+  "syncSignInAgain": "Sign in again",
+  "syncNow": "Sync now",
+  "syncSignedInAs": "Signed in as {username} on {server}",
+  "@syncSignedInAs": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "syncConnecting": "Connecting …",
+  "syncSignOutMessage": "Your data stays on this device but is no longer synced.",
+  "syncErrorServer": "Enter a valid address",
+  "syncErrorUsername": "3 to 64 characters: letters, digits, . _ @ -",
+  "syncErrorPassword": "Enter the password",
+  "syncErrorPasswordShort": "At least 8 characters",
+  "syncErrorUnreachable": "The server cannot be reached. Check the address and the network.",
+  "syncErrorNotServer": "No TiviBuddy sync server answers at this address.",
+  "syncErrorCredentials": "Wrong account name or password.",
+  "syncErrorLocked": "Too many failed attempts. Try again later.",
+  "syncErrorTaken": "This account name is already taken.",
+  "syncErrorInviteRequired": "The server asks for an invite code.",
+  "syncErrorInviteInvalid": "The invite code is wrong, used or expired.",
+  "syncErrorClosed": "This server does not accept new accounts.",
+  "syncErrorOther": "The server reported an error ({code}).",
+  "@syncErrorOther": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  }
 }

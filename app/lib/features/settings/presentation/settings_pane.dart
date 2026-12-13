@@ -18,6 +18,8 @@ import '../../player/domain/player_settings.dart';
 import '../../playlists/application/playlist_actions.dart';
 import '../../profiles/application/profile_providers.dart';
 import '../../profiles/domain/profile.dart';
+import '../../sync/application/sync_controller.dart';
+import '../../sync/presentation/sync_texts.dart';
 import '../../updates/application/update_controller.dart';
 import '../../updates/presentation/update_dialog.dart';
 import '../application/settings_actions.dart';
@@ -101,6 +103,17 @@ class SettingsPane extends ConsumerWidget {
             subtitle: guideDaysLabel(l10n, guideDays),
             leading: Icons.view_timeline_outlined,
             onSelect: () => _chooseGuideDays(context, actions, guideDays),
+          ),
+        ),
+        _Entry(
+          TvListTile(
+            title: l10n.settingsSync,
+            subtitle: describeSyncStatus(
+              context,
+              ref.watch(syncControllerProvider),
+            ),
+            leading: Icons.sync,
+            onSelect: () => context.push(AppRoutes.sync),
           ),
         ),
         _Entry(
