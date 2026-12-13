@@ -5,6 +5,7 @@ are made automatically from Conventional Commits that touch the server or the sh
 package (`tool/server_release.sh`), tagged `server-vX.Y.Z`. Format:
 [Keep a Changelog](https://keepachangelog.com), versions:
 [Semantic Versioning](https://semver.org). Do not edit released sections by hand.
+
 ## [0.1.0] - 2026-12-13
 
 ### Added

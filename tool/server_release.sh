@@ -112,7 +112,7 @@ if [[ "${apply}" == true ]]; then
     /^## \[/ && !done { print heading "\n"; while ((getline line < notes) > 0) print line; done = 1; skip = 0 }
     skip { next }
     { print }
-    END { if (!done) { print heading "\n"; while ((getline line < notes) > 0) print line } }
+    END { if (!done) { print "\n" heading "\n"; while ((getline line < notes) > 0) print line } }
   ' "${changelog}" >"${changelog}.new"
   mv "${changelog}.new" "${changelog}"
 fi
