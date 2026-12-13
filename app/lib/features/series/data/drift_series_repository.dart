@@ -1,5 +1,5 @@
 import 'package:drift/drift.dart';
-import 'package:uuid/uuid.dart';
+import 'package:tivibuddy_sync/tivibuddy_sync.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/database/like_pattern.dart';
@@ -12,7 +12,6 @@ class DriftSeriesRepository implements SeriesRepository {
 
   final AppDatabase _db;
   final DateTime Function() _clock;
-  static const _uuid = Uuid();
   static const _seriesKind = 'series';
 
   DateTime _now() => _clock().toUtc();
@@ -335,7 +334,9 @@ class DriftSeriesRepository implements SeriesRepository {
           .into(_db.seriesStates)
           .insert(
             changes.copyWith(
-              id: Value(_uuid.v7()),
+              id: Value(
+                ContentIds.seriesState(profileId, playlistId, seriesId),
+              ),
               createdAt: Value(now),
               profileId: Value(profileId),
               playlistId: Value(playlistId),
@@ -441,7 +442,9 @@ class DriftSeriesRepository implements SeriesRepository {
           .into(_db.episodeStates)
           .insert(
             values.copyWith(
-              id: Value(_uuid.v7()),
+              id: Value(
+                ContentIds.episodeState(profileId, playlistId, episodeId),
+              ),
               createdAt: Value(now),
               profileId: Value(profileId),
               playlistId: Value(playlistId),

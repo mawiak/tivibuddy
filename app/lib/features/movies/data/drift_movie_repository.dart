@@ -1,5 +1,5 @@
 import 'package:drift/drift.dart';
-import 'package:uuid/uuid.dart';
+import 'package:tivibuddy_sync/tivibuddy_sync.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/database/like_pattern.dart';
@@ -12,7 +12,6 @@ class DriftMovieRepository implements MovieRepository {
 
   final AppDatabase _db;
   final DateTime Function() _clock;
-  static const _uuid = Uuid();
   static const _vodKind = 'vod';
 
   DateTime _now() => _clock().toUtc();
@@ -354,7 +353,7 @@ class DriftMovieRepository implements MovieRepository {
           .into(_db.movieStates)
           .insert(
             values.copyWith(
-              id: Value(_uuid.v7()),
+              id: Value(ContentIds.movieState(profileId, playlistId, streamId)),
               createdAt: Value(now),
               profileId: Value(profileId),
               playlistId: Value(playlistId),

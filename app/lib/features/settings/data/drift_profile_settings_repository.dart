@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:tivibuddy_sync/tivibuddy_sync.dart';
 
 import '../../../core/database/app_database.dart';
 import '../domain/profile_settings.dart';
@@ -51,7 +52,7 @@ class DriftProfileSettingsRepository implements ProfileSettingsRepository {
         .into(_db.profileSettingEntries)
         .insert(
           ProfileSettingEntriesCompanion.insert(
-            id: '$profileId/$key',
+            id: ContentIds.profileSetting(profileId, key),
             createdAt: now,
             updatedAt: now,
             profileId: profileId,

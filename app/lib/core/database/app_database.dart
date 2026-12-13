@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:tivibuddy_sync/tivibuddy_sync.dart';
 
 import '../../features/live_tv/data/live_tv_tables.dart';
 import '../../features/movies/data/movies_tables.dart';
@@ -10,6 +11,8 @@ import '../../features/profiles/data/profiles_table.dart';
 import '../../features/series/data/series_tables.dart';
 import '../../features/settings/data/device_settings_table.dart';
 import '../../features/settings/data/profile_settings_table.dart';
+import '../../features/sync/data/sync_schema.dart';
+import '../../features/sync/data/sync_tables.dart';
 
 part 'app_database.g.dart';
 
@@ -33,16 +36,22 @@ part 'app_database.g.dart';
     SeriesItems,
     SeriesStates,
     EpisodeStates,
+    SyncFields,
+    SyncStateEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _open());
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (migrator) async {
+      await migrator.createAll();
+      await _createSyncTriggers();
+    },
     onUpgrade: (migrator, from, to) async {
       if (from < 2) await migrator.createTable(playlists);
       if (from < 3) await migrator.createTable(profileSettingEntries);
@@ -72,11 +81,74 @@ class AppDatabase extends _$AppDatabase {
         await migrator.createIndex(seriesStatesBySeries);
         await migrator.createIndex(episodeStatesByEpisode);
       }
+      if (from < 8) {
+        await migrator.createTable(syncFields);
+        await migrator.createTable(syncStateEntries);
+        await _useContentIds();
+        await _createSyncTriggers();
+        for (final statement in syncSeedStatements()) {
+          await customStatement(statement);
+        }
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },
   );
+
+  Future<void> _createSyncTriggers() async {
+    for (final statement in syncTriggerStatements()) {
+      await customStatement(statement);
+    }
+  }
+
+  /// Gives viewing states and profile settings the ids derived from their
+  /// content, so devices that create the same record offline agree on it.
+  Future<void> _useContentIds() async {
+    Future<void> rewrite(String table, String Function(QueryRow) idOf) async {
+      for (final row in await customSelect('SELECT * FROM $table').get()) {
+        await customUpdate(
+          'UPDATE $table SET id = ? WHERE id = ?',
+          variables: [
+            Variable.withString(idOf(row)),
+            Variable.withString(row.read<String>('id')),
+          ],
+        );
+      }
+    }
+
+    String text(QueryRow row, String column) => row.read<String>(column);
+    int number(QueryRow row, String column) => row.read<int>(column);
+
+    await rewrite(
+      'movie_states',
+      (r) => ContentIds.movieState(
+        text(r, 'profile_id'),
+        text(r, 'playlist_id'),
+        number(r, 'stream_id'),
+      ),
+    );
+    await rewrite(
+      'series_states',
+      (r) => ContentIds.seriesState(
+        text(r, 'profile_id'),
+        text(r, 'playlist_id'),
+        number(r, 'series_id'),
+      ),
+    );
+    await rewrite(
+      'episode_states',
+      (r) => ContentIds.episodeState(
+        text(r, 'profile_id'),
+        text(r, 'playlist_id'),
+        number(r, 'episode_id'),
+      ),
+    );
+    await rewrite(
+      'profile_setting_entries',
+      (r) => ContentIds.profileSetting(text(r, 'profile_id'), text(r, 'key')),
+    );
+  }
 
   static QueryExecutor _open() => driftDatabase(
     name: 'tivibuddy',

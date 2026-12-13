@@ -7889,6 +7889,623 @@ class EpisodeStatesCompanion extends UpdateCompanion<EpisodeStateRow> {
   }
 }
 
+class $SyncFieldsTable extends SyncFields
+    with TableInfo<$SyncFieldsTable, SyncFieldRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncFieldsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _entityMeta = const VerificationMeta('entity');
+  @override
+  late final GeneratedColumn<String> entity = GeneratedColumn<String>(
+    'entity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordIdMeta = const VerificationMeta(
+    'recordId',
+  );
+  @override
+  late final GeneratedColumn<String> recordId = GeneratedColumn<String>(
+    'record_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fieldMeta = const VerificationMeta('field');
+  @override
+  late final GeneratedColumn<String> field = GeneratedColumn<String>(
+    'field',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _changedAtMeta = const VerificationMeta(
+    'changedAt',
+  );
+  @override
+  late final GeneratedColumn<int> changedAt = GeneratedColumn<int>(
+    'changed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stampMeta = const VerificationMeta('stamp');
+  @override
+  late final GeneratedColumn<String> stamp = GeneratedColumn<String>(
+    'stamp',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pendingMeta = const VerificationMeta(
+    'pending',
+  );
+  @override
+  late final GeneratedColumn<bool> pending = GeneratedColumn<bool>(
+    'pending',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("pending" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    entity,
+    recordId,
+    field,
+    changedAt,
+    stamp,
+    pending,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_fields';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncFieldRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('entity')) {
+      context.handle(
+        _entityMeta,
+        entity.isAcceptableOrUnknown(data['entity']!, _entityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityMeta);
+    }
+    if (data.containsKey('record_id')) {
+      context.handle(
+        _recordIdMeta,
+        recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recordIdMeta);
+    }
+    if (data.containsKey('field')) {
+      context.handle(
+        _fieldMeta,
+        field.isAcceptableOrUnknown(data['field']!, _fieldMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fieldMeta);
+    }
+    if (data.containsKey('changed_at')) {
+      context.handle(
+        _changedAtMeta,
+        changedAt.isAcceptableOrUnknown(data['changed_at']!, _changedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_changedAtMeta);
+    }
+    if (data.containsKey('stamp')) {
+      context.handle(
+        _stampMeta,
+        stamp.isAcceptableOrUnknown(data['stamp']!, _stampMeta),
+      );
+    }
+    if (data.containsKey('pending')) {
+      context.handle(
+        _pendingMeta,
+        pending.isAcceptableOrUnknown(data['pending']!, _pendingMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {entity, recordId, field};
+  @override
+  SyncFieldRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncFieldRow(
+      entity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity'],
+      )!,
+      recordId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}record_id'],
+      )!,
+      field: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}field'],
+      )!,
+      changedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}changed_at'],
+      )!,
+      stamp: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}stamp'],
+      ),
+      pending: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}pending'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncFieldsTable createAlias(String alias) {
+    return $SyncFieldsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get withoutRowId => true;
+}
+
+class SyncFieldRow extends DataClass implements Insertable<SyncFieldRow> {
+  final String entity;
+  final String recordId;
+  final String field;
+
+  /// When the field changed, milliseconds since the epoch (device clock).
+  final int changedAt;
+
+  /// Hybrid logical clock stamp; null until the engine stamped the change.
+  final String? stamp;
+
+  /// Whether the change still has to be sent to the server.
+  final bool pending;
+  const SyncFieldRow({
+    required this.entity,
+    required this.recordId,
+    required this.field,
+    required this.changedAt,
+    this.stamp,
+    required this.pending,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['entity'] = Variable<String>(entity);
+    map['record_id'] = Variable<String>(recordId);
+    map['field'] = Variable<String>(field);
+    map['changed_at'] = Variable<int>(changedAt);
+    if (!nullToAbsent || stamp != null) {
+      map['stamp'] = Variable<String>(stamp);
+    }
+    map['pending'] = Variable<bool>(pending);
+    return map;
+  }
+
+  SyncFieldsCompanion toCompanion(bool nullToAbsent) {
+    return SyncFieldsCompanion(
+      entity: Value(entity),
+      recordId: Value(recordId),
+      field: Value(field),
+      changedAt: Value(changedAt),
+      stamp: stamp == null && nullToAbsent
+          ? const Value.absent()
+          : Value(stamp),
+      pending: Value(pending),
+    );
+  }
+
+  factory SyncFieldRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncFieldRow(
+      entity: serializer.fromJson<String>(json['entity']),
+      recordId: serializer.fromJson<String>(json['recordId']),
+      field: serializer.fromJson<String>(json['field']),
+      changedAt: serializer.fromJson<int>(json['changedAt']),
+      stamp: serializer.fromJson<String?>(json['stamp']),
+      pending: serializer.fromJson<bool>(json['pending']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'entity': serializer.toJson<String>(entity),
+      'recordId': serializer.toJson<String>(recordId),
+      'field': serializer.toJson<String>(field),
+      'changedAt': serializer.toJson<int>(changedAt),
+      'stamp': serializer.toJson<String?>(stamp),
+      'pending': serializer.toJson<bool>(pending),
+    };
+  }
+
+  SyncFieldRow copyWith({
+    String? entity,
+    String? recordId,
+    String? field,
+    int? changedAt,
+    Value<String?> stamp = const Value.absent(),
+    bool? pending,
+  }) => SyncFieldRow(
+    entity: entity ?? this.entity,
+    recordId: recordId ?? this.recordId,
+    field: field ?? this.field,
+    changedAt: changedAt ?? this.changedAt,
+    stamp: stamp.present ? stamp.value : this.stamp,
+    pending: pending ?? this.pending,
+  );
+  SyncFieldRow copyWithCompanion(SyncFieldsCompanion data) {
+    return SyncFieldRow(
+      entity: data.entity.present ? data.entity.value : this.entity,
+      recordId: data.recordId.present ? data.recordId.value : this.recordId,
+      field: data.field.present ? data.field.value : this.field,
+      changedAt: data.changedAt.present ? data.changedAt.value : this.changedAt,
+      stamp: data.stamp.present ? data.stamp.value : this.stamp,
+      pending: data.pending.present ? data.pending.value : this.pending,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncFieldRow(')
+          ..write('entity: $entity, ')
+          ..write('recordId: $recordId, ')
+          ..write('field: $field, ')
+          ..write('changedAt: $changedAt, ')
+          ..write('stamp: $stamp, ')
+          ..write('pending: $pending')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(entity, recordId, field, changedAt, stamp, pending);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncFieldRow &&
+          other.entity == this.entity &&
+          other.recordId == this.recordId &&
+          other.field == this.field &&
+          other.changedAt == this.changedAt &&
+          other.stamp == this.stamp &&
+          other.pending == this.pending);
+}
+
+class SyncFieldsCompanion extends UpdateCompanion<SyncFieldRow> {
+  final Value<String> entity;
+  final Value<String> recordId;
+  final Value<String> field;
+  final Value<int> changedAt;
+  final Value<String?> stamp;
+  final Value<bool> pending;
+  const SyncFieldsCompanion({
+    this.entity = const Value.absent(),
+    this.recordId = const Value.absent(),
+    this.field = const Value.absent(),
+    this.changedAt = const Value.absent(),
+    this.stamp = const Value.absent(),
+    this.pending = const Value.absent(),
+  });
+  SyncFieldsCompanion.insert({
+    required String entity,
+    required String recordId,
+    required String field,
+    required int changedAt,
+    this.stamp = const Value.absent(),
+    this.pending = const Value.absent(),
+  }) : entity = Value(entity),
+       recordId = Value(recordId),
+       field = Value(field),
+       changedAt = Value(changedAt);
+  static Insertable<SyncFieldRow> custom({
+    Expression<String>? entity,
+    Expression<String>? recordId,
+    Expression<String>? field,
+    Expression<int>? changedAt,
+    Expression<String>? stamp,
+    Expression<bool>? pending,
+  }) {
+    return RawValuesInsertable({
+      if (entity != null) 'entity': entity,
+      if (recordId != null) 'record_id': recordId,
+      if (field != null) 'field': field,
+      if (changedAt != null) 'changed_at': changedAt,
+      if (stamp != null) 'stamp': stamp,
+      if (pending != null) 'pending': pending,
+    });
+  }
+
+  SyncFieldsCompanion copyWith({
+    Value<String>? entity,
+    Value<String>? recordId,
+    Value<String>? field,
+    Value<int>? changedAt,
+    Value<String?>? stamp,
+    Value<bool>? pending,
+  }) {
+    return SyncFieldsCompanion(
+      entity: entity ?? this.entity,
+      recordId: recordId ?? this.recordId,
+      field: field ?? this.field,
+      changedAt: changedAt ?? this.changedAt,
+      stamp: stamp ?? this.stamp,
+      pending: pending ?? this.pending,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (entity.present) {
+      map['entity'] = Variable<String>(entity.value);
+    }
+    if (recordId.present) {
+      map['record_id'] = Variable<String>(recordId.value);
+    }
+    if (field.present) {
+      map['field'] = Variable<String>(field.value);
+    }
+    if (changedAt.present) {
+      map['changed_at'] = Variable<int>(changedAt.value);
+    }
+    if (stamp.present) {
+      map['stamp'] = Variable<String>(stamp.value);
+    }
+    if (pending.present) {
+      map['pending'] = Variable<bool>(pending.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncFieldsCompanion(')
+          ..write('entity: $entity, ')
+          ..write('recordId: $recordId, ')
+          ..write('field: $field, ')
+          ..write('changedAt: $changedAt, ')
+          ..write('stamp: $stamp, ')
+          ..write('pending: $pending')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncStateEntriesTable extends SyncStateEntries
+    with TableInfo<$SyncStateEntriesTable, SyncStateRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncStateEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<String> value = GeneratedColumn<String>(
+    'value',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [key, value];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_state_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncStateRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  SyncStateRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncStateRow(
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}value'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncStateEntriesTable createAlias(String alias) {
+    return $SyncStateEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class SyncStateRow extends DataClass implements Insertable<SyncStateRow> {
+  final String key;
+  final String value;
+  const SyncStateRow({required this.key, required this.value});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    map['value'] = Variable<String>(value);
+    return map;
+  }
+
+  SyncStateEntriesCompanion toCompanion(bool nullToAbsent) {
+    return SyncStateEntriesCompanion(key: Value(key), value: Value(value));
+  }
+
+  factory SyncStateRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncStateRow(
+      key: serializer.fromJson<String>(json['key']),
+      value: serializer.fromJson<String>(json['value']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'key': serializer.toJson<String>(key),
+      'value': serializer.toJson<String>(value),
+    };
+  }
+
+  SyncStateRow copyWith({String? key, String? value}) =>
+      SyncStateRow(key: key ?? this.key, value: value ?? this.value);
+  SyncStateRow copyWithCompanion(SyncStateEntriesCompanion data) {
+    return SyncStateRow(
+      key: data.key.present ? data.key.value : this.key,
+      value: data.value.present ? data.value.value : this.value,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncStateRow(')
+          ..write('key: $key, ')
+          ..write('value: $value')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(key, value);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncStateRow &&
+          other.key == this.key &&
+          other.value == this.value);
+}
+
+class SyncStateEntriesCompanion extends UpdateCompanion<SyncStateRow> {
+  final Value<String> key;
+  final Value<String> value;
+  final Value<int> rowid;
+  const SyncStateEntriesCompanion({
+    this.key = const Value.absent(),
+    this.value = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncStateEntriesCompanion.insert({
+    required String key,
+    required String value,
+    this.rowid = const Value.absent(),
+  }) : key = Value(key),
+       value = Value(value);
+  static Insertable<SyncStateRow> custom({
+    Expression<String>? key,
+    Expression<String>? value,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (value != null) 'value': value,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncStateEntriesCompanion copyWith({
+    Value<String>? key,
+    Value<String>? value,
+    Value<int>? rowid,
+  }) {
+    return SyncStateEntriesCompanion(
+      key: key ?? this.key,
+      value: value ?? this.value,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<String>(value.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncStateEntriesCompanion(')
+          ..write('key: $key, ')
+          ..write('value: $value, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -7913,6 +8530,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SeriesItemsTable seriesItems = $SeriesItemsTable(this);
   late final $SeriesStatesTable seriesStates = $SeriesStatesTable(this);
   late final $EpisodeStatesTable episodeStates = $EpisodeStatesTable(this);
+  late final $SyncFieldsTable syncFields = $SyncFieldsTable(this);
+  late final $SyncStateEntriesTable syncStateEntries = $SyncStateEntriesTable(
+    this,
+  );
   late final Index liveChannelsByCategory = Index(
     'live_channels_by_category',
     'CREATE INDEX live_channels_by_category ON live_channels (playlist_id, category_id, number)',
@@ -7969,6 +8590,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     seriesItems,
     seriesStates,
     episodeStates,
+    syncFields,
+    syncStateEntries,
     liveChannelsByCategory,
     liveChannelsByNumber,
     moviesByCategory,
@@ -15221,6 +15844,375 @@ typedef $$EpisodeStatesTableProcessedTableManager =
       EpisodeStateRow,
       PrefetchHooks Function({bool profileId, bool playlistId})
     >;
+typedef $$SyncFieldsTableCreateCompanionBuilder = SyncFieldsCompanion Function({
+  required String entity,
+  required String recordId,
+  required String field,
+  required int changedAt,
+  Value<String?> stamp,
+  Value<bool> pending,
+});
+typedef $$SyncFieldsTableUpdateCompanionBuilder = SyncFieldsCompanion Function({
+  Value<String> entity,
+  Value<String> recordId,
+  Value<String> field,
+  Value<int> changedAt,
+  Value<String?> stamp,
+  Value<bool> pending,
+});
+
+class $$SyncFieldsTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncFieldsTable> {
+  $$SyncFieldsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get field => $composableBuilder(
+    column: $table.field,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get stamp => $composableBuilder(
+    column: $table.stamp,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get pending => $composableBuilder(
+    column: $table.pending,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncFieldsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncFieldsTable> {
+  $$SyncFieldsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get field => $composableBuilder(
+    column: $table.field,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get stamp => $composableBuilder(
+    column: $table.stamp,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get pending => $composableBuilder(
+    column: $table.pending,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncFieldsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncFieldsTable> {
+  $$SyncFieldsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => column);
+
+  GeneratedColumn<String> get recordId =>
+      $composableBuilder(column: $table.recordId, builder: (column) => column);
+
+  GeneratedColumn<String> get field =>
+      $composableBuilder(column: $table.field, builder: (column) => column);
+
+  GeneratedColumn<int> get changedAt =>
+      $composableBuilder(column: $table.changedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get stamp =>
+      $composableBuilder(column: $table.stamp, builder: (column) => column);
+
+  GeneratedColumn<bool> get pending =>
+      $composableBuilder(column: $table.pending, builder: (column) => column);
+}
+
+class $$SyncFieldsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncFieldsTable,
+          SyncFieldRow,
+          $$SyncFieldsTableFilterComposer,
+          $$SyncFieldsTableOrderingComposer,
+          $$SyncFieldsTableAnnotationComposer,
+          $$SyncFieldsTableCreateCompanionBuilder,
+          $$SyncFieldsTableUpdateCompanionBuilder,
+          (
+            SyncFieldRow,
+            BaseReferences<_$AppDatabase, $SyncFieldsTable, SyncFieldRow>,
+          ),
+          SyncFieldRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncFieldsTableTableManager(_$AppDatabase db, $SyncFieldsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncFieldsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncFieldsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncFieldsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> entity = const Value.absent(),
+                Value<String> recordId = const Value.absent(),
+                Value<String> field = const Value.absent(),
+                Value<int> changedAt = const Value.absent(),
+                Value<String?> stamp = const Value.absent(),
+                Value<bool> pending = const Value.absent(),
+              }) => SyncFieldsCompanion(
+                entity: entity,
+                recordId: recordId,
+                field: field,
+                changedAt: changedAt,
+                stamp: stamp,
+                pending: pending,
+              ),
+          createCompanionCallback:
+              ({
+                required String entity,
+                required String recordId,
+                required String field,
+                required int changedAt,
+                Value<String?> stamp = const Value.absent(),
+                Value<bool> pending = const Value.absent(),
+              }) => SyncFieldsCompanion.insert(
+                entity: entity,
+                recordId: recordId,
+                field: field,
+                changedAt: changedAt,
+                stamp: stamp,
+                pending: pending,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncFieldsTable, SyncFieldRow>(table),
+                  BaseReferences<_$AppDatabase, $SyncFieldsTable, SyncFieldRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncFieldsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncFieldsTable,
+      SyncFieldRow,
+      $$SyncFieldsTableFilterComposer,
+      $$SyncFieldsTableOrderingComposer,
+      $$SyncFieldsTableAnnotationComposer,
+      $$SyncFieldsTableCreateCompanionBuilder,
+      $$SyncFieldsTableUpdateCompanionBuilder,
+      (
+        SyncFieldRow,
+        BaseReferences<_$AppDatabase, $SyncFieldsTable, SyncFieldRow>,
+      ),
+      SyncFieldRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SyncStateEntriesTableCreateCompanionBuilder =
+    SyncStateEntriesCompanion Function({
+      required String key,
+      required String value,
+      Value<int> rowid,
+    });
+typedef $$SyncStateEntriesTableUpdateCompanionBuilder =
+    SyncStateEntriesCompanion Function({
+      Value<String> key,
+      Value<String> value,
+      Value<int> rowid,
+    });
+
+class $$SyncStateEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncStateEntriesTable> {
+  $$SyncStateEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncStateEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncStateEntriesTable> {
+  $$SyncStateEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncStateEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncStateEntriesTable> {
+  $$SyncStateEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+}
+
+class $$SyncStateEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncStateEntriesTable,
+          SyncStateRow,
+          $$SyncStateEntriesTableFilterComposer,
+          $$SyncStateEntriesTableOrderingComposer,
+          $$SyncStateEntriesTableAnnotationComposer,
+          $$SyncStateEntriesTableCreateCompanionBuilder,
+          $$SyncStateEntriesTableUpdateCompanionBuilder,
+          (
+            SyncStateRow,
+            BaseReferences<_$AppDatabase, $SyncStateEntriesTable, SyncStateRow>,
+          ),
+          SyncStateRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncStateEntriesTableTableManager(
+    _$AppDatabase db,
+    $SyncStateEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncStateEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncStateEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncStateEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> key = const Value.absent(),
+            Value<String> value = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => SyncStateEntriesCompanion(key: key, value: value, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String key,
+                required String value,
+                Value<int> rowid = const Value.absent(),
+              }) => SyncStateEntriesCompanion.insert(
+                key: key,
+                value: value,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncStateEntriesTable, SyncStateRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SyncStateEntriesTable,
+                    SyncStateRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncStateEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncStateEntriesTable,
+      SyncStateRow,
+      $$SyncStateEntriesTableFilterComposer,
+      $$SyncStateEntriesTableOrderingComposer,
+      $$SyncStateEntriesTableAnnotationComposer,
+      $$SyncStateEntriesTableCreateCompanionBuilder,
+      $$SyncStateEntriesTableUpdateCompanionBuilder,
+      (
+        SyncStateRow,
+        BaseReferences<_$AppDatabase, $SyncStateEntriesTable, SyncStateRow>,
+      ),
+      SyncStateRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -15255,6 +16247,10 @@ class $AppDatabaseManager {
       $$SeriesStatesTableTableManager(_db, _db.seriesStates);
   $$EpisodeStatesTableTableManager get episodeStates =>
       $$EpisodeStatesTableTableManager(_db, _db.episodeStates);
+  $$SyncFieldsTableTableManager get syncFields =>
+      $$SyncFieldsTableTableManager(_db, _db.syncFields);
+  $$SyncStateEntriesTableTableManager get syncStateEntries =>
+      $$SyncStateEntriesTableTableManager(_db, _db.syncStateEntries);
 }
 
 // **************************************************************************

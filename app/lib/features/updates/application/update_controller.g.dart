@@ -50,7 +50,7 @@ final class UpdateControllerProvider
   }
 }
 
-String _$updateControllerHash() => r'd66004cc0b80142c9efa73760823f24d70ef3415';
+String _$updateControllerHash() => r'0717648e05ac2dd357eb0d29a29dfcdee1ef74a6';
 
 /// In-app updates on Android: checks the GitHub releases, downloads the APK
 /// of the device's ABI and opens the system installer. Other platforms
