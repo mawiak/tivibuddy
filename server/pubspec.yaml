@@ -1,7 +1,7 @@
 name: tivibuddy_server
 description: Sync server of TiviBuddy (households, push and pull of records).
 publish_to: none
-version: 0.1.0
+version: 0.2.0
 
 environment:
   sdk: ^3.13.7

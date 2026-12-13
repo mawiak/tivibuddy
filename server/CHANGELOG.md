@@ -6,6 +6,12 @@ package (`tool/server_release.sh`), tagged `server-vX.Y.Z`. Format:
 [Keep a Changelog](https://keepachangelog.com), versions:
 [Semantic Versioning](https://semver.org). Do not edit released sections by hand.
 
+## [0.2.0] - 2026-12-13
+
+### Added
+
+- Log an invite code for the first household ([7a003b3](https://github.com/mawiak/tivibuddy/commit/7a003b34604ed951c82ed64f025823b5aa647ea3))
+
 ## [0.1.0] - 2026-12-13
 
 ### Added
