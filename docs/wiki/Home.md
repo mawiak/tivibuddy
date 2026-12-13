@@ -13,6 +13,7 @@ NAS. The app works fully without it.
 - [Sync server overview](Sync-Server)
 - [Install with Docker Compose](Sync-Server-Docker)
 - [Install on a Synology NAS](Sync-Server-Synology)
+- [Install with Portainer](Sync-Server-Portainer)
 - [Install without Docker](Sync-Server-Without-Docker)
 - [Configuration](Sync-Server-Configuration)
 - [HTTPS and access from outside](Sync-Server-HTTPS)

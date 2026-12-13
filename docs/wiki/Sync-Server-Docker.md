@@ -55,6 +55,8 @@ docker compose exec server /app/tivibuddy-server invite
 ```
 
 It prints a code like `K7QD-M2XP-9HRA`, valid for seven days (`invite 30` for 30 days).
+A new server without households also prints a code for the first one in its log
+(`docker compose logs server`).
 
 ## 5. Connect the first device
 

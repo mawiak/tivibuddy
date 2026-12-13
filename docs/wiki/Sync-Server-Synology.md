@@ -40,6 +40,9 @@ the project (Project, `tivibuddy`, Action, Build).
 
 ## 5. Create an invite code
 
+A new server without households prints a code for the first one in its log: Container,
+`tivibuddy-server-1`, Details, **Log**. For more codes:
+
 1. Container Manager, **Container**, select `tivibuddy-server-1`, **Action**, **Open terminal**
    (or Details, Terminal).
 2. **Create**, choose **Launch with command**, enter `/app/tivibuddy-server invite`.

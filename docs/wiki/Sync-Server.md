@@ -37,6 +37,7 @@ yet.
 |--------------------------------------------------|-------------------------------------------|
 | [Docker Compose](Sync-Server-Docker)             | Any Linux machine or NAS with Docker      |
 | [Synology Container Manager](Sync-Server-Synology) | Synology NAS with DSM 7.2 or newer      |
+| [Portainer stack](Sync-Server-Portainer)          | Any Docker host managed with Portainer   |
 | [Binary without Docker](Sync-Server-Without-Docker) | Linux servers with an existing PostgreSQL |
 
 ## Versions
